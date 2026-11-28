@@ -1,5 +1,27 @@
 [
   {
+    "title": "Mark One Eyeball",
+    "excerpt": "November 15, 2026 Whenever you delegate work, especially to agents (but really any time), the moment of truth is when you finally inspect the results of the work yourself, using what military slang jokingly calls the \"mark 1 eyeball\" instrument (sometimes written \"Mark I\" and always pronounced \"m...",
+    "url": "/blog/mark-one-eyeball",
+    "slug": "mark-one-eyeball",
+    "publishedAt": "Nov 28, 2026",
+    "publishedAtISO": "2026-11-28T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-2a05f7941f83",
+    "featuredImage": "/assets/blog-images/mark-one-eyeball.webp",
+    "thumbnail": "/assets/blog-images/mark-one-eyeball.webp",
+    "imageAlt": "A woman searches the blank wall beside closed elevator doors while a translucent attendant points to a small call button just around the corner.",
+    "imageCaption": "\"See, there is a button!\"",
+    "category": "insight",
+    "cluster": "the-beta",
+    "workDate": "Nov 15, 2026",
+    "workDateISO": "2026-11-15T19:00:00.000Z"
+  },
+  {
     "title": "Weekly Ship #070: No Workarounds",
     "excerpt": "November 13–19, 2026 This week the agent team piled up a lot of work that waited for my attention to fully complete or execute. More and more workflows led to manual tasks for me. Eventually, I asked for a review of the state of affairs, writing \"We keep changing how provider keys are used, how g...",
     "url": "/blog/weekly-ship-070-no-workarounds",
@@ -19,7 +41,8 @@
     "category": "ship",
     "cluster": "the-beta",
     "workDate": "Nov 13, 2026",
-    "workDateISO": "2026-11-13T19:00:00.000Z"
+    "workDateISO": "2026-11-13T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Do I Have To?",
