@@ -1,5 +1,27 @@
 [
   {
+    "title": "Ready or Not",
+    "excerpt": "October 20–31, 2026 With the end of October approaching, I really didn't want to postpone the beta date again. I mean, if I had to, I definitely would, but I'd rather not have to, and I was pulling out all the stops: driving the agent team to stay on target, and doing my best not to block things....",
+    "url": "/blog/ready-or-not",
+    "slug": "ready-or-not",
+    "publishedAt": "Dec 3, 2026",
+    "publishedAtISO": "2026-12-03T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-a665e7992062",
+    "featuredImage": "/assets/blog-images/ready-or-not.webp",
+    "thumbnail": "/assets/blog-images/ready-or-not.webp",
+    "imageAlt": "A theater director points to a loose floorboard as one luminous AI stagehand repairs it and another proudly presents an ornate chandelier on a trolley.",
+    "imageCaption": "\"The chandelier can wait!\"",
+    "category": "building",
+    "cluster": "the-alpha",
+    "workDate": "Oct 20, 2026",
+    "workDateISO": "2026-10-20T19:00:00.000Z"
+  },
+  {
     "title": "Weekly Ship #071: Signed In",
     "excerpt": "November 20–26, 2026 The agent team completed the second week of the first two-week sprint of the Production phase, falling short on half of our goals and both of the sprint's scored targets, given that so many depended on me to review or complete them when I was not always free to do so. One maj...",
     "url": "/blog/weekly-ship-071-signed-in",
@@ -19,7 +41,8 @@
     "category": "ship",
     "cluster": "the-beta",
     "workDate": "Nov 20, 2026",
-    "workDateISO": "2026-11-20T19:00:00.000Z"
+    "workDateISO": "2026-11-20T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Mark One Eyeball",
