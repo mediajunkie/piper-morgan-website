@@ -24,6 +24,13 @@
 - [piper-morgan-website](https://github.com/mediajunkie/piper-morgan-website): this site.
 - [Self-host guide](https://github.com/mediajunkie/piper-morgan-product/blob/main/docs/installation/self-host-guide.md): run your own copy (tested end to end on Linux).
 
+## Reading the docs
+
+- [CLAUDE.md](https://github.com/mediajunkie/piper-morgan-product/blob/main/CLAUDE.md): the rules the project's agents follow, and where the history of each rule lives.
+- [Project overview](https://github.com/mediajunkie/piper-morgan-product/blob/main/docs/briefing/PROJECT.md) and [role roster](https://github.com/mediajunkie/piper-morgan-product/blob/main/docs/briefing/ROSTER.md): what the project is, and who does what on the team.
+- [Architecture decisions](https://github.com/mediajunkie/piper-morgan-product/tree/main/docs/internal/architecture/adrs) and [product decisions](https://github.com/mediajunkie/piper-morgan-product/tree/main/docs/internal/product/pdr): the written reasons for how Piper is built and what it should do.
+- [Daily omnibus logs](https://github.com/mediajunkie/piper-morgan-product/tree/main/docs/omnibus-logs): a readable record of the team's days.
+
 ## How the team works
 
 - One human, xian, is the product lead. A team of AI agents (Claude Code sessions, each with a standing role) builds and runs the project.
