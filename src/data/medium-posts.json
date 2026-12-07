@@ -1,5 +1,27 @@
 [
   {
+    "title": "Writing It Down Is Not Enough",
+    "excerpt": "November 9–11, 2026 One of the first things I learned on this project was the value of writing things down. Not just mentioning them in a chat but making note of decisions in logs and other durable documents. Another lesson I keep learning is that writing things down, all by itself, is not enough...",
+    "url": "/blog/writing-it-down-is-not-enough",
+    "slug": "writing-it-down-is-not-enough",
+    "publishedAt": "Dec 6, 2026",
+    "publishedAtISO": "2026-12-06T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-46ad3f5016a2",
+    "featuredImage": "/assets/blog-images/writing-it-down-is-not-enough.webp",
+    "thumbnail": "/assets/blog-images/writing-it-down-is-not-enough.webp",
+    "imageAlt": "A cloudlike town crier smiles over a freshly written ledger beside an untouched bell, while two townspeople wait expectantly, one cupping a hand to listen.",
+    "imageCaption": "\"I distinctly remember writing ‘Hear ye!’\"",
+    "category": "insight",
+    "cluster": "the-beta",
+    "workDate": "Nov 9, 2026",
+    "workDateISO": "2026-11-09T19:00:00.000Z"
+  },
+  {
     "title": "Ready or Not",
     "excerpt": "October 20–31, 2026 With the end of October approaching, I really didn't want to postpone the beta date again. I mean, if I had to, I definitely would, but I'd rather not have to, and I was pulling out all the stops: driving the agent team to stay on target, and doing my best not to block things....",
     "url": "/blog/ready-or-not",
@@ -19,7 +41,8 @@
     "category": "building",
     "cluster": "the-alpha",
     "workDate": "Oct 20, 2026",
-    "workDateISO": "2026-10-20T19:00:00.000Z"
+    "workDateISO": "2026-10-20T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Weekly Ship #071: Signed In",
