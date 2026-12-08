@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
           <div className="prose prose-lg max-w-none space-y-8 text-text-light">
             <div className="bg-primary-teal/10 p-6 rounded-lg mb-8">
               <p className="text-text-dark font-medium mb-2">
-                <strong>Last updated:</strong> November 2026
+                <strong>Last updated:</strong> December 2026
               </p>
               <p className="text-text-dark">
                 This privacy policy explains how Piper Morgan collects, uses, and protects your personal information when you visit our website, subscribe to our newsletter, use Piper, or connect Piper to an AI assistant.
@@ -241,6 +241,26 @@ export default function PrivacyPolicy() {
                   <a href="mailto:support@pipermorgan.ai" className="text-primary-teal-text hover:underline">support@pipermorgan.ai</a>{' '}
                   and we&apos;ll delete your account and everything in it within 14 days.</li>
               </ul>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold text-text-dark mb-4">
+                The list of people invited to the beta
+              </h2>
+
+              <p className="mb-4">
+                We keep a list of people who asked to hear about Piper Morgan or whom we invited to try it. It lives in Piper&apos;s own database, and only the person who runs Piper Morgan can see it. Some entries are copied by hand from our newsletter sign-up list, which stays with our newsletter provider.
+              </p>
+
+              <p className="mb-4">
+                For each person it holds an email address, sometimes a name, how they came to be on the list, whether they have been invited and when, and a short note we may add by hand. It also holds a masked reminder of the invitation code we sent, never the code itself. If you have a Piper account, the list shows whether you have used Piper and on how many days. It never shows what you wrote or what Piper said.
+              </p>
+
+              <p className="mb-4">
+                To be removed, email{' '}
+                <a href="mailto:privacy@pipermorgan.ai" className="text-primary-teal-text hover:underline">privacy@pipermorgan.ai</a>{' '}
+                and we will delete your entry. Deleting your Piper account removes it too. Our hosting provider keeps database backups for about five days, so a deleted entry can stay in a backup for up to that long before it is gone.
+              </p>
             </section>
 
             <section>
