@@ -1,5 +1,27 @@
 [
   {
+    "title": "Weekly Ship #072: Almost Open",
+    "excerpt": "November 27–December 3, 2026 The team completed the first week of sprint 3 toward the Production milestone. The top priority of the sprint is to reopen beta invitations and invite the people on the waiting list. By the end of the week, the agent team had done their part and the remaining steps we...",
+    "url": "/blog/weekly-ship-072-almost-open",
+    "slug": "weekly-ship-072-almost-open",
+    "publishedAt": "Dec 8, 2026",
+    "publishedAtISO": "2026-12-08T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-dc1c51dacfae",
+    "featuredImage": "/assets/blog-images/piper-ship.webp",
+    "thumbnail": "/assets/blog-images/piper-ship.webp",
+    "imageAlt": "A child and a crew of robots checking each other's work on a boat.",
+    "imageCaption": "",
+    "category": "ship",
+    "cluster": "the-beta",
+    "workDate": "Nov 27, 2026",
+    "workDateISO": "2026-11-27T19:00:00.000Z"
+  },
+  {
     "title": "Writing It Down Is Not Enough",
     "excerpt": "November 9–11, 2026 One of the first things I learned on this project was the value of writing things down. Not just mentioning them in a chat but making note of decisions in logs and other durable documents. Another lesson I keep learning is that writing things down, all by itself, is not enough...",
     "url": "/blog/writing-it-down-is-not-enough",
@@ -19,7 +41,8 @@
     "category": "insight",
     "cluster": "the-beta",
     "workDate": "Nov 9, 2026",
-    "workDateISO": "2026-11-09T19:00:00.000Z"
+    "workDateISO": "2026-11-09T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Ready or Not",
