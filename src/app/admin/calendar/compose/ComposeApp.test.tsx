@@ -426,7 +426,7 @@ describe('compose wayfinding (website#54)', () => {
     await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
 
     const dialog = await screen.findByRole('alertdialog');
-    expect(dialog).toHaveTextContent('This isn\'t the post scheduled for 2999-01-05. You opened "Opened Post"; the next post is "Next Post". Edit "Opened Post"?');
+    expect(dialog).toHaveTextContent('This isn\'t the post scheduled for Saturday 2999-01-05. You opened "Opened Post"; the next post is "Next Post". Edit "Opened Post"?');
     expect(document.activeElement).toBe(dialog);
     expect(el.value.startsWith('x')).toBe(false); // held until he answers
 
@@ -517,5 +517,32 @@ describe('compose wayfinding (website#54)', () => {
     await screen.findByText('I couldn\'t save this. Your text is still here. Try again.', { exact: false });
     expect(screen.queryByText(/^Saved/)).not.toBeInTheDocument();
     expect(el.value.startsWith('x')).toBe(true);
+  });
+
+  it('saves the reference notes byte for byte, even with a non-breaking space in them', async () => {
+    const user = userEvent.setup();
+    const posts: Array<Record<string, string>> = [];
+    const notes = `${BREAK}\n\nkeep${NBSP}this\n`;
+    mockWith({ body: `Prose${NBSP}here\n\n${notes}`, posts });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await waitFor(() => expect(el.value).toContain('Prose'));
+    await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+    await user.click(await screen.findByRole('button', { name: /save now/i }));
+    await screen.findByText(/Saved/);
+    expect(posts[0].body).toBe(`xProse here\n\n${notes}`);
+  });
+
+  it('makes no save when he only opens the post and leaves the page, even if the file has a non-breaking space', async () => {
+    const user = userEvent.setup();
+    const posts: Array<Record<string, string>> = [];
+    mockWith({ body: `a${NBSP}b\n`, posts });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await waitFor(() => expect(el.value).toContain('b'));
+    el.focus();
+    await user.click(document.body);
+    await new Promise(r => setTimeout(r, 50));
+    expect(posts).toHaveLength(0);
   });
 });

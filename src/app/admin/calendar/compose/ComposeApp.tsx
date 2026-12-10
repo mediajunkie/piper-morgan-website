@@ -454,6 +454,9 @@ function ComposeEdit({ slug }: { slug: string }) {
   const [nextUp, setNextUp] = useState<DraftSummary | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const confirmedRef = useRef(false);
+  // True once he has changed something in THIS open. A save (blur, autosave, Save now) before
+  // that would only be the page cleaning up a file he merely looked at, so it does nothing.
+  const editedRef = useRef(false);
   const pendingEditRef = useRef<(() => void) | null>(null);
   const confirmRef = useRef<HTMLDivElement>(null);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -576,11 +579,14 @@ function ComposeEdit({ slug }: { slug: string }) {
   }, [slug, draft, image, alt, caption, body]);
 
   const doSave = useCallback(async () => {
+    if (!editedRef.current) return;
     const raw = getPayload();
     // Non-breaking spaces never reach the file: strip them here too, and show the cleaned text.
+    // The reference notes below the break line are saved byte for byte; only the text above is cleaned.
+    const split = splitNotes(raw.body);
     const payload = {
       image: stripNbsp(raw.image), alt: stripNbsp(raw.alt),
-      caption: stripNbsp(raw.caption), body: stripNbsp(raw.body),
+      caption: stripNbsp(raw.caption), body: stripNbsp(split.visible) + split.notes,
     };
     if (JSON.stringify(payload) !== JSON.stringify(raw)) {
       fieldsRef.current = payload;
@@ -661,6 +667,7 @@ function ComposeEdit({ slug }: { slug: string }) {
   }, [doSave]);
 
   const applyLocalDraft = useCallback((local: LocalDraft) => {
+    editedRef.current = true;
     setImage(local.image);
     setAlt(local.alt);
     setCaption(local.caption);
@@ -683,6 +690,7 @@ function ComposeEdit({ slug }: { slug: string }) {
   // `val` is the text in the editor, which stops at the break line; the reference notes below
   // it are put back unchanged, so the saved file keeps them byte for byte.
   const handleBodyChange = (val: string) => guardEdit(() => {
+    editedRef.current = true;
     const full = val + splitNotes(fieldsRef.current.body).notes;
     setBody(full);
     scanPlaceholders(full);
@@ -691,6 +699,7 @@ function ComposeEdit({ slug }: { slug: string }) {
   });
 
   const handleFieldChange = (setter: (v: string) => void) => (val: string) => guardEdit(() => {
+    editedRef.current = true;
     setter(val);
     setSaveStatus({ kind: 'unsaved' });
     scheduleAutosave();
@@ -839,7 +848,7 @@ function ComposeEdit({ slug }: { slug: string }) {
           className="mb-4 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-700 rounded text-sm text-amber-900 dark:text-amber-200 focus:outline-none"
         >
           <p id="wrong-post-text">
-            {`This isn't the post scheduled for ${nextUp.pubDate}. You opened "${draft.title}"; the next post is "${nextUp.title}". Edit "${draft.title}"?`}
+            {`This isn't the post scheduled for ${slotLabel(nextUp.pubDate)}. You opened "${draft.title}"; the next post is "${nextUp.title}". Edit "${draft.title}"?`}
           </p>
           <div className="mt-3 flex gap-2">
             <button
