@@ -32,6 +32,22 @@ function extractPostIdFromUrl(url) {
   return match ? match[1] : null;
 }
 
+// Inner HTML of the section that opens at `openTag`, up to its own closing tag (nested sections kept).
+function extractBalancedSection(html, openTag) {
+  const start = html.indexOf(openTag);
+  if (start < 0) return '';
+  const from = start + openTag.length;
+  const tag = /<(\/?)section\b[^>]*>/g;
+  tag.lastIndex = from;
+  let depth = 1;
+  let m;
+  while ((m = tag.exec(html)) !== null) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return html.slice(from, m.index).trim();
+  }
+  return '';
+}
+
 // Parse HTML content from Medium export
 function parseHtmlContent(htmlPath) {
   const html = fs.readFileSync(htmlPath, 'utf-8');
@@ -45,8 +61,10 @@ function parseHtmlContent(htmlPath) {
   const subtitle = subtitleMatch ? subtitleMatch[1].replace(/<[^>]+>/g, '').trim() : '';
 
   // Extract main content (body section)
-  const contentMatch = html.match(/<section data-field="body" class="e-content">([\s\S]*?)<\/section>/);
-  const content = contentMatch ? contentMatch[1].trim() : '';
+  // The body holds several nested <section>s (Medium starts a new one at each divider), so a
+  // non-greedy match up to the first </section> keeps only the first section and drops the rest of
+  // the post. Walk the tags to the </section> that closes the body itself.
+  const content = extractBalancedSection(html, '<section data-field="body" class="e-content">');
 
   // Extract author
   const authorMatch = html.match(/By <a[^>]*class="p-author[^"]*"[^>]*>([^<]+)<\/a>/);
