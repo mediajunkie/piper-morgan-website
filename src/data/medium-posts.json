@@ -1,5 +1,27 @@
 [
   {
+    "title": "Stop the Presses!",
+    "excerpt": "November 4–7, 2026 In the first week of beta testing, a trusted advisor who had also explored the alpha sent detailed feedback on some challenges they had run into during setup and some observations they had made. This alone was extremely valuable, and when they agreed to hop on a call with a scr...",
+    "url": "/blog/stop-the-presses",
+    "slug": "stop-the-presses",
+    "publishedAt": "Dec 10, 2026",
+    "publishedAtISO": "2026-12-10T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-25a08ce3a476",
+    "featuredImage": "/assets/blog-images/stop-the-presses.webp",
+    "thumbnail": "/assets/blog-images/stop-the-presses.webp",
+    "imageAlt": "An editor grips the red stop lever of a printing press as a translucent operator points to a tiny mark on the proof, with one invitation still between the rollers.",
+    "imageCaption": "\"Good thing we checked the fine print!\"",
+    "category": "building",
+    "cluster": "the-beta",
+    "workDate": "Nov 4, 2026",
+    "workDateISO": "2026-11-04T19:00:00.000Z"
+  },
+  {
     "title": "Weekly Ship #072: Almost Open",
     "excerpt": "November 27–December 3, 2026 The team completed the first week of sprint 3 toward the Production milestone. The top priority of the sprint is to reopen beta invitations and invite the people on the waiting list. By the end of the week, the agent team had done their part and the remaining steps we...",
     "url": "/blog/weekly-ship-072-almost-open",
@@ -19,7 +41,8 @@
     "category": "ship",
     "cluster": "the-beta",
     "workDate": "Nov 27, 2026",
-    "workDateISO": "2026-11-27T19:00:00.000Z"
+    "workDateISO": "2026-11-27T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Writing It Down Is Not Enough",
