@@ -30,6 +30,47 @@ type SaveStatus =
   | { kind: 'saved'; time: string; committed: boolean }
   | { kind: 'error'; message: string };
 
+// ─── Helpers: notes split, non-breaking spaces, next up ─────────────────────
+
+const NBSP_RE = /\u00a0/g;
+
+/** Non-breaking spaces become plain spaces (they arrive from pasted web text and break the house style). */
+export function stripNbsp(text: string): string {
+  return text.replace(NBSP_RE, ' ');
+}
+
+/** The exact break line a scaffold carries (blog-post-template.md): everything from it down is reference notes. */
+const NOTES_BREAK_RE = /^=====\s+REFERENCE NOTES BELOW\./m;
+
+/** Split a draft body at the break line. `visible + notes` is always the original body, byte for byte. */
+export function splitNotes(body: string): { visible: string; notes: string } {
+  const idx = body.search(NOTES_BREAK_RE);
+  if (idx < 0) return { visible: body, notes: '' };
+  return { visible: body.slice(0, idx), notes: body.slice(idx) };
+}
+
+/** Today as YYYY-MM-DD in Pacific time. */
+function todayPacific(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+}
+
+/** The open draft scheduled soonest from today on: the one the calendar expects to be written next. */
+export function pickNextUp(drafts: DraftSummary[], today: string): DraftSummary | null {
+  const upcoming = drafts
+    .filter(d => d.pubDate && d.pubDate >= today)
+    .sort((a, b) => a.pubDate.localeCompare(b.pubDate));
+  return upcoming[0] ?? null;
+}
+
+/** "Monday 2026-12-14" from "2026-12-14" (parsed as a calendar date, no timezone shift). */
+export function slotLabel(pubDate: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(pubDate);
+  if (!m) return pubDate;
+  const day = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+    .toLocaleDateString('en-US', { weekday: 'long' });
+  return `${day} ${pubDate}`;
+}
+
 // ─── Title editor ────────────────────────────────────────────────────────────
 
 /**
@@ -120,7 +161,7 @@ function TitleEditor({ slug, title, onRenamed }: {
         </button>
       </div>
       <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-        Changes the title in the editorial calendar. The filename and URL slug stay the same.
+        This changes the title in the editorial calendar only. The heading inside the draft, the filename and the web address stay as they are.
       </p>
       {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300 mt-1">{error}</p>}
     </div>
@@ -408,6 +449,14 @@ function ComposeEdit({ slug }: { slug: string }) {
   const [localDraftKind, setLocalDraftKind] = useState<LocalDraftKind>('unknown');
   const [loadedFields, setLoadedFields] = useState<{ image: string; alt: string; caption: string; body: string } | null>(null);
   const [remoteNotice, setRemoteNotice] = useState<string | null>(null);
+  // Wayfinding (website#54): the post the calendar expects next, the once-per-open wrong-post
+  // confirm, and the reference-notes side panel (closed by default).
+  const [nextUp, setNextUp] = useState<DraftSummary | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const confirmedRef = useRef(false);
+  const pendingEditRef = useRef<(() => void) | null>(null);
+  const confirmRef = useRef<HTMLDivElement>(null);
+  const [notesOpen, setNotesOpen] = useState(false);
 
   // Body view toggle + caret preservation (PM 2026-09-12). Initialized from a
   // lazy initializer, not a useEffect: reading localStorage during the first
@@ -493,6 +542,26 @@ function ComposeEdit({ slug }: { slug: string }) {
       .catch(e => setLoadError(String(e)));
   }, [slug]);
 
+  // Which post does the calendar expect next? Read once per open; a failed read just means no
+  // "next up" line and no confirm (the page never blocks writing on this).
+  useEffect(() => {
+    fetch('/api/compose')
+      .then(r => (r.ok ? r.json() : null))
+      .then((d: { drafts?: DraftSummary[] } | null) => {
+        if (d?.drafts) setNextUp(pickNextUp(d.drafts, todayPacific()));
+      })
+      .catch(() => { /* no next-up line */ });
+  }, [slug]);
+
+  useEffect(() => { if (confirmOpen) confirmRef.current?.focus(); }, [confirmOpen]);
+
+  /** Run an edit now, or hold it behind the once-per-open confirm when this isn't the expected post. */
+  const guardEdit = (apply: () => void) => {
+    if (!nextUp || nextUp.slug === slug || confirmedRef.current) { apply(); return; }
+    pendingEditRef.current = apply;
+    setConfirmOpen(true);
+  };
+
   // getPayload reads the ref, not the closed-over state — see fieldsRef's comment above for why.
   const getPayload = useCallback(() => ({ ...fieldsRef.current }), []);
 
@@ -507,7 +576,16 @@ function ComposeEdit({ slug }: { slug: string }) {
   }, [slug, draft, image, alt, caption, body]);
 
   const doSave = useCallback(async () => {
-    const payload = getPayload();
+    const raw = getPayload();
+    // Non-breaking spaces never reach the file: strip them here too, and show the cleaned text.
+    const payload = {
+      image: stripNbsp(raw.image), alt: stripNbsp(raw.alt),
+      caption: stripNbsp(raw.caption), body: stripNbsp(raw.body),
+    };
+    if (JSON.stringify(payload) !== JSON.stringify(raw)) {
+      fieldsRef.current = payload;
+      setImage(payload.image); setAlt(payload.alt); setCaption(payload.caption); setBody(payload.body);
+    }
     const key = JSON.stringify(payload);
     if (lastSavedRef.current === key) return;
     setSaveStatus({ kind: 'saving' });
@@ -602,18 +680,21 @@ function ComposeEdit({ slug }: { slug: string }) {
     setPlaceholders(Array.from(text.matchAll(PLACEHOLDER_RE), m => m[0]));
   }
 
-  const handleBodyChange = (val: string) => {
-    setBody(val);
-    scanPlaceholders(val);
+  // `val` is the text in the editor, which stops at the break line; the reference notes below
+  // it are put back unchanged, so the saved file keeps them byte for byte.
+  const handleBodyChange = (val: string) => guardEdit(() => {
+    const full = val + splitNotes(fieldsRef.current.body).notes;
+    setBody(full);
+    scanPlaceholders(full);
     setSaveStatus({ kind: 'unsaved' });
     scheduleAutosave();
-  };
+  });
 
-  const handleFieldChange = (setter: (v: string) => void) => (val: string) => {
+  const handleFieldChange = (setter: (v: string) => void) => (val: string) => guardEdit(() => {
     setter(val);
     setSaveStatus({ kind: 'unsaved' });
     scheduleAutosave();
-  };
+  });
 
   // Save on focus leaving the form area
   const handleFormBlur = useCallback((e: React.FocusEvent<HTMLDivElement>) => {
@@ -671,6 +752,10 @@ function ComposeEdit({ slug }: { slug: string }) {
     el.scrollTop = scrollTop;
   }, [bodyView, body]);
 
+  // The editor and the preview show the text above the break line; the notes below it live in
+  // the side panel. visible + notes is the body exactly as stored.
+  const { visible: visibleBody, notes } = splitNotes(body);
+
   if (loadError) return (
     <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm">
       {loadError}
@@ -692,7 +777,14 @@ function ComposeEdit({ slug }: { slug: string }) {
             title={draft.title}
             onRenamed={t => setDraft(d => (d ? { ...d, title: t } : d))}
           />
-          {draft.pubDate && <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Scheduled {draft.pubDate}</p>}
+          {draft.pubDate && <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Scheduled {slotLabel(draft.pubDate)}</p>}
+          {nextUp && (
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" data-testid="next-up">
+              {nextUp.slug === slug
+                ? 'Next up: this post'
+                : `Next up: "${nextUp.title}", ${slotLabel(nextUp.pubDate)}`}
+            </p>
+          )}
         </div>
         <SaveIndicator status={saveStatus} onSave={handleManualSave} />
       </div>
@@ -738,6 +830,46 @@ function ComposeEdit({ slug }: { slug: string }) {
         </div>
       )}
 
+      {confirmOpen && nextUp && (
+        <div
+          ref={confirmRef}
+          tabIndex={-1}
+          role="alertdialog"
+          aria-labelledby="wrong-post-text"
+          className="mb-4 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-700 rounded text-sm text-amber-900 dark:text-amber-200 focus:outline-none"
+        >
+          <p id="wrong-post-text">
+            {`This isn't the post scheduled for ${nextUp.pubDate}. You opened "${draft.title}"; the next post is "${nextUp.title}". Edit "${draft.title}"?`}
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                confirmedRef.current = true;
+                setConfirmOpen(false);
+                const run = pendingEditRef.current;
+                pendingEditRef.current = null;
+                run?.();
+              }}
+              className="px-3 py-1.5 rounded-md border border-amber-400 text-xs font-medium hover:bg-amber-100 dark:hover:bg-amber-900/40"
+            >
+              Edit this post
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                pendingEditRef.current = null;
+                setConfirmOpen(false);
+                router.push('/admin/calendar/compose');
+              }}
+              className="px-3 py-1.5 rounded-md border border-amber-400 text-xs font-medium hover:bg-amber-100 dark:hover:bg-amber-900/40"
+            >
+              Go back
+            </button>
+          </div>
+        </div>
+      )}
+
       {placeholders.length > 0 && (
         <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded text-sm text-amber-800 dark:text-amber-300" role="alert" aria-live="polite">
           <strong>⚠ Placeholder blocks remaining:</strong>
@@ -748,6 +880,11 @@ function ComposeEdit({ slug }: { slug: string }) {
       )}
 
       <div className="space-y-4">
+        <details className="rounded-md border border-gray-200 dark:border-gray-800 p-3">
+          <summary className="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-400">
+            Image, alt text and caption
+          </summary>
+          <div className="space-y-4 mt-3">
         <Field label="Image filename" htmlFor="field-image">
           <div className="flex gap-2">
             <input
@@ -795,10 +932,23 @@ function ComposeEdit({ slug }: { slug: string }) {
             className={inputCls}
           />
         </Field>
+          </div>
+        </details>
 
         <div>
           <div className="flex items-center justify-between mb-1">
             <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">Body</label>
+            <div className="flex items-center gap-2">
+            {notes && (
+              <button
+                type="button"
+                onClick={() => setNotesOpen(o => !o)}
+                aria-expanded={notesOpen}
+                className="px-3 py-1 text-xs font-medium rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-dark-surface text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
+              >
+                Reference notes
+              </button>
+            )}
             <div className="flex rounded-md border border-gray-300 dark:border-gray-700 overflow-hidden" role="group" aria-label="Body view">
               {(['source', 'split', 'preview'] as BodyView[]).map(v => (
                 <button
@@ -822,14 +972,23 @@ function ComposeEdit({ slug }: { slug: string }) {
                 </button>
               ))}
             </div>
+            </div>
           </div>
           <div className="flex flex-col xl:flex-row gap-4">
             {bodyView !== 'preview' && (
               <textarea
                 id="field-body"
                 ref={bodyRef}
-                value={body}
+                value={visibleBody}
                 onChange={e => handleBodyChange(e.target.value)}
+                onPaste={e => {
+                  const text = e.clipboardData.getData('text');
+                  if (!/\u00a0/.test(text)) return;
+                  e.preventDefault();
+                  const el = e.currentTarget;
+                  el.setRangeText(stripNbsp(text), el.selectionStart, el.selectionEnd, 'end');
+                  handleBodyChange(el.value);
+                }}
                 // Track the caret continuously: onSelect covers clicks, arrow keys,
                 // and typing; onScroll covers scrolling without moving the caret.
                 onSelect={rememberCaret}
@@ -844,8 +1003,16 @@ function ComposeEdit({ slug }: { slug: string }) {
                 ref={previewRef}
                 className={`${bodyView === 'split' ? 'xl:w-1/2' : 'w-full'} min-h-[10rem] ${bodyView === 'preview' ? 'max-h-[80vh]' : ''} border border-gray-200 dark:border-gray-700 rounded-md p-4 overflow-auto bg-gray-50 dark:bg-gray-900 prose prose-sm dark:prose-invert max-w-none`}
                 aria-label="Preview"
-                dangerouslySetInnerHTML={{ __html: mdToHtml(body) }}
+                dangerouslySetInnerHTML={{ __html: mdToHtml(visibleBody) }}
               />
+            )}
+            {notes && notesOpen && (
+              <aside
+                aria-label="Reference notes"
+                className="xl:w-1/3 max-h-[80vh] overflow-auto border border-gray-200 dark:border-gray-700 rounded-md p-3 bg-gray-50 dark:bg-gray-900"
+              >
+                <pre className="whitespace-pre-wrap text-xs text-text-dark dark:text-dark-text">{notes}</pre>
+              </aside>
             )}
           </div>
         </div>
@@ -1017,7 +1184,12 @@ function SaveIndicator({ status, onSave }: { status: SaveStatus; onSave: () => v
       {status.committed ? `Saved + committed ${status.time}` : `Saved ${status.time}`}
     </span>
   );
-  return <span className={`${base} bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300`}>Save failed: {status.message}</span>;
+  return (
+    <span role="alert" className={`${base} bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300`}>
+      I couldn&apos;t save this. Your text is still here. Try again.
+      <span className="block font-normal mt-0.5">{status.message}</span>
+    </span>
+  );
 }
 
 function StatusChip({ status }: { status: string }) {

@@ -340,7 +340,7 @@ describe('compose save: stale sha after a save whose response was lost', () => {
 
     await user.type(el, 'one', { initialSelectionStart: 0, initialSelectionEnd: 0 });
     await user.click(await screen.findByRole('button', { name: /save now/i }));
-    await screen.findByText(/Save failed/);
+    await screen.findByText(/I couldn't save this\. Your text is still here\. Try again\./);
 
     await user.type(el, 'two', { initialSelectionStart: 0, initialSelectionEnd: 0 });
     await user.click(await screen.findByRole('button', { name: /save now/i }));
@@ -371,5 +371,151 @@ describe('compose save: stale sha after a save whose response was lost', () => {
 
     await screen.findByText(/Last change on GitHub: Someone/);
     expect(posts).toBe(1);
+  });
+});
+
+/**
+ * Wayfinding (website#54): next up, the once-per-open wrong-post confirm, the reference-notes
+ * side panel, the paste and save strip for non-breaking spaces, and the honest save line.
+ */
+describe('compose wayfinding (website#54)', () => {
+  const NBSP = '\u00a0';
+  const BREAK = '=====  REFERENCE NOTES BELOW. For writing only. Delete everything from this line down before publishing.  =====';
+  const FUTURE = '2999-01-05';
+  const FUTURE2 = '2999-01-12';
+
+  function mockWith(opts: { body?: string; list?: Array<{ slug: string; title: string; pubDate: string }>; posts?: Array<Record<string, string>>; failSave?: boolean }) {
+    global.fetch = jest.fn((url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') {
+        opts.posts?.push(JSON.parse(String(init.body)));
+        if (opts.failSave) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({ error: 'boom' }) });
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ saved: true, committed: true, sha: 'N' }) });
+      }
+      if (url === '/api/compose') {
+        return Promise.resolve({ ok: true, json: () => Promise.resolve({ drafts: (opts.list ?? []).map(d => ({ ...d, status: 'drafted', draftPath: 'x' })) }) });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({
+          slug: 'test-draft', title: 'Opened Post', pubDate: FUTURE2,
+          frontmatter: { image: '', alt: '', caption: '' }, body: opts.body ?? BODY, sha: 'S',
+        }),
+      });
+    }) as unknown as typeof fetch;
+  }
+
+  const LIST = [
+    { slug: 'next-post', title: 'Next Post', pubDate: FUTURE },
+    { slug: 'test-draft', title: 'Opened Post', pubDate: FUTURE2 },
+  ];
+
+  it('shows the slot and the next post', async () => {
+    mockWith({ list: LIST });
+    render(<ComposeApp />);
+    await bodyField();
+    expect(await screen.findByText(/Scheduled .* 2999-01-12/)).toBeInTheDocument();
+    expect(await screen.findByTestId('next-up')).toHaveTextContent('Next up: "Next Post", ');
+  });
+
+  it('asks once on the first edit of a post that is not the next one, with neither button focused', async () => {
+    const user = userEvent.setup();
+    mockWith({ list: LIST });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await screen.findByTestId('next-up');
+    await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+
+    const dialog = await screen.findByRole('alertdialog');
+    expect(dialog).toHaveTextContent('This isn\'t the post scheduled for 2999-01-05. You opened "Opened Post"; the next post is "Next Post". Edit "Opened Post"?');
+    expect(document.activeElement).toBe(dialog);
+    expect(el.value.startsWith('x')).toBe(false); // held until he answers
+
+    await user.click(screen.getByRole('button', { name: 'Edit this post' }));
+    expect(el.value.startsWith('x')).toBe(true);  // his first keystroke is kept
+    await user.type(el, 'y', { initialSelectionStart: 1, initialSelectionEnd: 1 });
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument(); // asked once
+  });
+
+  it('Go back drops the held edit', async () => {
+    const user = userEvent.setup();
+    mockWith({ list: LIST });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await screen.findByTestId('next-up');
+    await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+    await user.click(await screen.findByRole('button', { name: 'Go back' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(el.value.startsWith('x')).toBe(false);
+  });
+
+  it('does not ask when the opened post is the next one, or when the calendar read fails', async () => {
+    const user = userEvent.setup();
+    mockWith({ list: [{ slug: 'test-draft', title: 'Opened Post', pubDate: FUTURE2 }] });
+    const { unmount } = render(<ComposeApp />);
+    let el = await bodyField();
+    await screen.findByTestId('next-up');
+    await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    unmount();
+
+    mockDraftFetch();
+    render(<ComposeApp />);
+    el = await bodyField();
+    await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it('keeps reference notes out of the editor, closed by default, and saves them unchanged', async () => {
+    const user = userEvent.setup();
+    const posts: Array<Record<string, string>> = [];
+    const notes = `${BREAK}\n\n## Sources by beat\n\n- one\n`;
+    const body = `# Title\n\nProse.\n\n${notes}`;
+    mockWith({ body, posts });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await waitFor(() => expect(el.value).toContain('Prose.'));
+    expect(el.value).not.toContain('REFERENCE NOTES BELOW');
+    expect(screen.queryByRole('complementary', { name: 'Reference notes' })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Reference notes' }));
+    expect(screen.getByRole('complementary', { name: 'Reference notes' })).toHaveTextContent('Sources by beat');
+
+    await user.type(el, 'More. ', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+    await user.click(await screen.findByRole('button', { name: /save now/i }));
+    await screen.findByText(/Saved/);
+    expect(posts[0].body).toBe(`More. # Title\n\nProse.\n\n${notes}`);
+  });
+
+  it('strips non-breaking spaces on paste and on save', async () => {
+    const user = userEvent.setup();
+    const posts: Array<Record<string, string>> = [];
+    mockWith({ body: `a${NBSP}b\n`, posts });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await waitFor(() => expect(el.value).toContain('b'));
+
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+    await user.paste(`c${NBSP}d`);
+    expect(el.value).toContain('c d');
+    expect(el.value).not.toContain('c' + NBSP);
+
+    await user.click(await screen.findByRole('button', { name: /save now/i }));
+    await screen.findByText(/Saved/);
+    expect(posts[0].body).not.toContain(NBSP);
+    expect(posts[0].body).toContain('a b');
+    await waitFor(() => expect(el.value).not.toContain(NBSP));
+  });
+
+  it('says it could not save, and never says Saved, when the save fails', async () => {
+    const user = userEvent.setup();
+    mockWith({ failSave: true });
+    render(<ComposeApp />);
+    const el = await bodyField();
+    await user.type(el, 'x', { initialSelectionStart: 0, initialSelectionEnd: 0 });
+    await user.click(await screen.findByRole('button', { name: /save now/i }));
+    await screen.findByText('I couldn\'t save this. Your text is still here. Try again.', { exact: false });
+    expect(screen.queryByText(/^Saved/)).not.toBeInTheDocument();
+    expect(el.value.startsWith('x')).toBe(true);
   });
 });
