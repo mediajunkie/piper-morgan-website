@@ -190,7 +190,7 @@ export default function PrivacyPolicy() {
               </ul>
 
               <p className="mb-6">
-                <strong>Where it lives.</strong> On our hosting provider, Fly.io, in San Jose, California. Our admin tools don&apos;t display your conversations, and the stored copies are encrypted.
+                <strong>Where it lives.</strong> On our hosting provider, Fly.io, in San Jose, California. Our admin tools don&apos;t display your conversations.
               </p>
 
               <p className="mb-6">
@@ -353,7 +353,7 @@ export default function PrivacyPolicy() {
               
               <p className="mb-4">Our website uses a few cookies:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
-                <li><strong>Analytics cookies:</strong> Google Analytics 4 sets two cookies, _ga and _ga_SVPLRHEEBP, when a page first loads. They count visits and tell a returning visitor from a new one. We don&apos;t use them for advertising.</li>
+                <li><strong>Analytics cookies:</strong> Google Analytics 4 sets two cookies, _ga and _ga_SVPLRHEEBP, when a page first loads. They count visits and tell a returning visitor from a new one, and they last about 400 days. We don&apos;t use them for advertising.</li>
                 <li><strong>No advertising cookies:</strong> We don&apos;t use cookies for advertising or to follow you across other sites.</li>
                 <li><strong>No advertising trackers:</strong> We don&apos;t embed social media widgets or advertising networks.</li>
               </ul>
