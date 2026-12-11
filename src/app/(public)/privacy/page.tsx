@@ -89,7 +89,7 @@ export default function PrivacyPolicy() {
                 Website Improvement
               </h3>
               <p className="mb-6">
-                We use aggregated analytics data to improve our content and user experience. This data cannot be used to identify individual users.
+                We use analytics data to improve our content and the site.
               </p>
             </section>
 
@@ -183,9 +183,10 @@ export default function PrivacyPolicy() {
               </p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
                 <li>Your account details: username, email address, your password (stored only as a one-way hash, never in readable form), your settings, and your answers during setup.</li>
-                <li>Your conversations with Piper: each message you send and each reply. These are <strong>encrypted</strong> when stored.</li>
+                <li>Your conversations with Piper: each message you send and each reply. Chat messages and replies are <strong>encrypted</strong> when stored. Standups aren&apos;t encrypted yet, and we&apos;re fixing that.</li>
                 <li>What you create or connect in Piper: reminders and to-dos, projects and linked repositories, files you upload, and what Piper learns from your documents and your work. Uploaded files are <strong>encrypted</strong> when stored.</li>
                 <li>The AI provider key you add. It&apos;s stored <strong>encrypted</strong>, and it&apos;s never written to our logs.</li>
+                <li>Feedback you send from the app, as you wrote it. It isn&apos;t encrypted.</li>
               </ul>
 
               <p className="mb-6">
@@ -205,11 +206,11 @@ export default function PrivacyPolicy() {
               </p>
 
               <p className="mb-6">
-                <strong>Google Calendar.</strong> If you connect Google Calendar, Piper asks Google for read-only access to your calendar and for your Google account&apos;s email address. Piper reads your events only when you ask about your schedule or start your standup, and uses them only to answer you. Piper can&apos;t create, change or delete events.
+                <strong>Google Calendar.</strong> If you connect Google Calendar, Piper asks Google for read-only access to your calendar and for your Google account&apos;s email address. Piper reads your events when it answers you in chat, so it can take your time into account: your standup, questions about your schedule, and other questions such as what to work on next or what you&apos;ve done this week. It reads today&apos;s events and the past week&apos;s. It uses them only to answer you. So it doesn&apos;t ask Google again on every message, it keeps what it read for up to five minutes. Piper can&apos;t create, change or delete events.
               </p>
 
               <p className="mb-6">
-                To write that answer, Piper sends the details of the events you asked about to the AI provider you connected, using your own key. Piper&apos;s answer is kept with your conversations, encrypted.
+                To write that answer, Piper sends the details of those events to the AI provider you connected, using your own key. Piper&apos;s answer is kept with your conversations. For a standup, the events it used are kept with that standup too.
               </p>
 
               <p className="mb-6">
@@ -233,10 +234,10 @@ export default function PrivacyPolicy() {
               </p>
 
               <p className="mb-4">
-                <strong>Deleting your data.</strong> In Piper you can delete files you uploaded, your AI provider key, what Piper has learned about you, your settings, and your to-dos, projects and linked repositories. Deleting removes them.
+                <strong>Deleting your data.</strong> In Piper you can delete files you uploaded, your AI provider key, what Piper has learned about you, and your to-dos and projects. Deleting removes them. You can unlink a repository from a project. That removes the link, and the repository&apos;s name stays in your list until your account is erased. You can change your settings at any time, and they are removed when your account is erased.
               </p>
               <ul className="list-disc pl-6 space-y-2 mb-4">
-                <li><strong>Conversations.</strong> There&apos;s no way to delete a conversation inside Piper yet, so your conversations stay on our servers, encrypted. Our goal is a trash, where you can purge a conversation from your data for good.</li>
+                <li><strong>Conversations.</strong> There&apos;s no way to delete a conversation inside Piper yet, so your conversations stay on our servers. Deleting a conversation for good is planned. A trash, where you could set things aside and empty it later, isn&apos;t planned yet.</li>
                 <li><strong>Your whole account.</strong> There&apos;s no way to delete your account inside Piper yet. We plan to add one. Until then, email{' '}
                   <a href="mailto:support@pipermorgan.ai" className="text-primary-teal-text hover:underline">support@pipermorgan.ai</a>{' '}
                   and we&apos;ll delete your account and everything in it within 14 days.</li>
@@ -350,11 +351,11 @@ export default function PrivacyPolicy() {
                 Cookies and Tracking
               </h2>
               
-              <p className="mb-4">Our website uses minimal cookies and tracking:</p>
+              <p className="mb-4">Our website uses a few cookies:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
-                <li><strong>Essential cookies:</strong> Required for basic website functionality</li>
-                <li><strong>No advertising cookies:</strong> We do not use cookies for advertising or detailed user tracking</li>
-                <li><strong>No advertising trackers:</strong> We use Google Analytics 4 for site usage statistics, but do not embed social media widgets or advertising networks</li>
+                <li><strong>Analytics cookies:</strong> Google Analytics 4 sets two cookies, _ga and _ga_SVPLRHEEBP, when a page first loads. They count visits and tell a returning visitor from a new one. We don&apos;t use them for advertising.</li>
+                <li><strong>No advertising cookies:</strong> We don&apos;t use cookies for advertising or to follow you across other sites.</li>
+                <li><strong>No advertising trackers:</strong> We don&apos;t embed social media widgets or advertising networks.</li>
               </ul>
             </section>
 
