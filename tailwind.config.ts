@@ -68,7 +68,6 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',
@@ -80,7 +79,6 @@ const config: Config = {
         ],
         display: [
           'Hoss Round',
-          'Inter',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',

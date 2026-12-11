@@ -13,7 +13,7 @@ This documentation covers the reusable UI components built for the pipermorgan.a
 - **Surface**: `#F9FAFB` - Card/component backgrounds
 
 ### Typography
-- **Font Family**: Inter (with system font fallbacks)
+- **Font Family**: the system font stack for body text (San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android), Hoss Round for headings. Inter was dropped on purpose (website issue 56).
 - **Scale**: 14px to 60px with fluid responsive scaling
 - **Line Height**: 1.6 for body text, 1.25 for headings
 

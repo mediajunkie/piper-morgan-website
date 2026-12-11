@@ -96,7 +96,6 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="//pipermorgan.ai" />
         <link rel="preconnect" href="https://pipermorgan.ai" />
         <link rel="preload" as="image" href="/assets/pm-logo.png" />
-        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/HossRound-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Critical above-the-fold CSS. Wrapped in @layer base (website#40): unlayered,
             these hand-copied rules outranked EVERY layered rule in the compiled Tailwind
@@ -111,12 +110,11 @@ export default function RootLayout({
             @layer base {
             :root{--primary-teal:#2DD4BF;--primary-teal-text:#0F766E;--text-dark:#1F2937;--text-light:#6B7280;--background:#FFFFFF;--surface:#F9FAFB;--focus-ring:#0F766E;--link:#0F766E;--link-hover:#115E59}
             .dark{--text-dark:#F1F5F9;--text-light:#94A3B8;--background:#0F172A;--surface:#1E293B;--focus-ring:#2DD4BF;--link:#2DD4BF;--link-hover:#5EEAD4}
-            @font-face{font-family:'Inter';src:url('/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
             *{box-sizing:border-box}
             html{scroll-behavior:smooth;font-size:16px;margin:0;padding:0;border:none;outline:none}
-            body{background:var(--background);color:var(--text-dark);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Oxygen','Ubuntu','Cantarell',sans-serif;line-height:1.6;margin:0;padding:0;border:none;outline:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+            body{background:var(--background);color:var(--text-dark);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Roboto','Oxygen','Ubuntu','Cantarell',sans-serif;line-height:1.6;margin:0;padding:0;border:none;outline:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
             nav{border:none !important;outline:none !important}
-            h1,h2,h3,h4,h5,h6{font-family:'Hoss Round','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+            h1,h2,h3,h4,h5,h6{font-family:'Hoss Round',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
             p,span{max-width:75ch;line-height:1.7}
             .text-content div{max-width:75ch;line-height:1.7}
             .text-content{max-width:65ch}
