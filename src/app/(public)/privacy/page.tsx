@@ -234,7 +234,7 @@ export default function PrivacyPolicy() {
               </p>
 
               <p className="mb-4">
-                <strong>Deleting your data.</strong> In Piper you can delete files you uploaded, your AI provider key, what Piper has learned about you, and your to-dos and projects. Deleting removes them. You can unlink a repository from a project. That removes the link, and the repository&apos;s name stays in your list until your account is erased. You can change your settings at any time, and they are removed when your account is erased.
+                <strong>Deleting your data.</strong> In Piper you can delete files you uploaded, your AI provider key, what Piper has learned about you, and your to-dos and projects. Deleting removes them. You can unlink a repository from a project. When it&apos;s no longer linked to any project, that removes it. You can change your settings at any time, and they are removed when your account is erased.
               </p>
               <ul className="list-disc pl-6 space-y-2 mb-4">
                 <li><strong>Conversations.</strong> There&apos;s no way to delete a conversation inside Piper yet, so your conversations stay on our servers. Deleting a conversation for good is planned. A trash, where you could set things aside and empty it later, isn&apos;t planned yet.</li>
