@@ -46,7 +46,8 @@ export function GoogleAnalytics() {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             
-            // Set default consent state (denied until user opts in)
+            // Default consent state. Analytics storage is GRANTED from first load (no opt-in control exists),
+            // advertising storage is denied. The old comment here said denied-until-opt-in and was wrong (2063 packet).
             gtag('consent', 'default', {
               'analytics_storage': 'granted',
               'ad_storage': 'denied',
