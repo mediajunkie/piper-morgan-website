@@ -884,7 +884,7 @@ try {
   }
 
   // Convert body to HTML
-  const html = convertToHtml(body);
+  const html = process.env.PUBLISH_RENDERER === 'legacy' ? convertToHtml(body) : (await import('../src/lib/render-markdown.mjs')).renderMarkdown(body);
   log(`   converted body to HTML (${html.length} chars)`);
   if (cfg.dryRun) {
     log(`\n--- converted HTML (dry-run preview) ---`);

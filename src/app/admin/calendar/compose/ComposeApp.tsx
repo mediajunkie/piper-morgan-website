@@ -2,6 +2,7 @@
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import { renderMarkdown } from '@/lib/render-markdown.mjs';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -215,42 +216,16 @@ function ComposeList() {
 
 // ─── Markdown preview ─────────────────────────────────────────────────────────
 
+// The preview uses the same renderer as scripts/publish-post.js (website issue 57), so what
+// is previewed is what publishes. Unlike the publisher, the preview never throws while a
+// person is mid-keystroke: a problem the publisher would refuse shows as a notice instead.
 function mdToHtml(md: string): string {
-  // Minimal markdown → HTML for admin preview. Not exhaustive — covers typical post content.
-  let html = md
-    // Fenced code blocks (before inline code)
-    .replace(/```[^\n]*\n([\s\S]*?)```/g, (_m, code) => `<pre><code>${escHtml(code.trim())}</code></pre>`)
-    // Headings
-    .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
-    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
-    // Horizontal rule
-    .replace(/^---+$/gm, '<hr>')
-    // Unordered list items
-    .replace(/^[*-] (.+)$/gm, '<li>$1</li>')
-    // Inline formatting
-    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>');
-
-  // Wrap consecutive <li> blocks in <ul>
-  html = html.replace(/(<li>[\s\S]*?<\/li>\n?)+/g, m => `<ul>${m}</ul>`);
-
-  // Wrap bare text blocks (not already wrapped in a block tag) in <p>
-  html = html.split('\n\n').map(block => {
-    const t = block.trim();
-    if (!t) return '';
-    if (/^<(h[1-6]|ul|ol|pre|hr|blockquote)/.test(t)) return t;
-    return `<p>${t.replace(/\n/g, '<br>')}</p>`;
-  }).join('\n');
-
-  return html;
-}
-
-function escHtml(s: string): string {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  try {
+    return renderMarkdown(md);
+  } catch (e) {
+    const msg = (e instanceof Error ? e.message : String(e)).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    return `<p role="alert"><strong>Preview paused:</strong> ${msg}</p>`;
+  }
 }
 
 // ─── Edit view ────────────────────────────────────────────────────────────────

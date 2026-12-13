@@ -34,6 +34,7 @@
     "gray-matter": "^4.0.3",
     "jose": "^6.2.3",
     "jsonwebtoken": "^9.0.2",
+    "markdown-it": "^15.0.3",
     "next": "^15.4.11",
     "nodemailer": "^7.0.6",
     "puppeteer": "^24.18.0",
