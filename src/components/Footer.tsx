@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { hasTalks } from '@/lib/talks';
 
 interface FooterLink {
   label: string;
@@ -13,6 +14,7 @@ const footerLinks: FooterLink[] = [
   { label: 'Journey', href: '/blog' },
   { label: 'Methodology', href: '/methodology' },
   { label: 'About', href: '/about' },
+  ...(hasTalks ? [{ label: 'Talks', href: '/talks' }] : []),
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
 ];

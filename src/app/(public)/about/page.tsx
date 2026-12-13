@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { generateSEOMetadata } from '@/lib/domain-utils';
 import { Hero, CTAButton } from '@/components';
+import { hasTalks } from '@/lib/talks';
 
 const seoData = generateSEOMetadata(
   'About Piper Morgan',
@@ -83,6 +84,14 @@ export default function AboutPage() {
                   Piper Morgan is built with significant help from Claude (Anthropic) and a methodology
                   that treats AI agents as professional colleagues — with appropriate boundaries.
                 </p>
+                {hasTalks && (
+                  <p>
+                    <Link href="/talks" className="text-primary-teal-text dark:text-primary-teal hover:underline">
+                      Talks and appearances
+                    </Link>
+                    : where xian has spoken about this work.
+                  </p>
+                )}
               </div>
             </div>
 

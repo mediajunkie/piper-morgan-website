@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getDefaultWebsiteContent } from '@/lib/domain-utils';
 import mediumPostsRaw from '@/data/medium-posts.json';
 import type { MediumPost } from '@/types/domain';
+import { hasTalks } from '@/lib/talks';
 
 const mediumPosts = mediumPostsRaw as MediumPost[];
 
@@ -20,6 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly' as const,
       priority: 0.5,
     }));
+
+  const talksEntries: MetadataRoute.Sitemap = hasTalks
+    ? [{ url: `${baseUrl}/talks/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 }]
+    : [];
 
   return [
     {
@@ -88,6 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    ...talksEntries,
     ...postEntries,
   ];
 }
