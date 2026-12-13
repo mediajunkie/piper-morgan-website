@@ -1,5 +1,27 @@
 [
   {
+    "title": "Taking Out the Tripwire",
+    "excerpt": "November 13–26, 2026 As I've written here in the past (Why Ethics Can't Be an Afterthought), Piper Morgan has some ethical boundaries baked into its architecture. This includes five types of conversations Piper will decline to participate in: harassment, crossing professional boundaries, crossing...",
+    "url": "/blog/taking-out-the-tripwire",
+    "slug": "taking-out-the-tripwire",
+    "publishedAt": "Dec 13, 2026",
+    "publishedAtISO": "2026-12-13T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-ff6fb29794f9",
+    "featuredImage": "/assets/blog-images/taking-out-the-tripwire.webp",
+    "thumbnail": "/assets/blog-images/taking-out-the-tripwire.webp",
+    "imageAlt": "A translucent AI agent leads away a glowing terrier still barking at a relieved mail carrier, while two delighted burglars peek around the corner of the house.",
+    "imageCaption": "\"He barks at everyone!\"",
+    "category": "insight",
+    "cluster": "the-beta",
+    "workDate": "Nov 13, 2026",
+    "workDateISO": "2026-11-13T19:00:00.000Z"
+  },
+  {
     "title": "Stop the Presses!",
     "excerpt": "November 4–7, 2026 In the first week of beta testing, a trusted advisor who had also explored the alpha sent detailed feedback on some challenges they had run into during setup and some observations they had made. This alone was extremely valuable, and when they agreed to hop on a call with a scr...",
     "url": "/blog/stop-the-presses",
@@ -19,7 +41,8 @@
     "category": "building",
     "cluster": "the-beta",
     "workDate": "Nov 4, 2026",
-    "workDateISO": "2026-11-04T19:00:00.000Z"
+    "workDateISO": "2026-11-04T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Weekly Ship #072: Almost Open",
