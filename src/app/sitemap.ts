@@ -3,6 +3,7 @@ import { getDefaultWebsiteContent } from '@/lib/domain-utils';
 import mediumPostsRaw from '@/data/medium-posts.json';
 import type { MediumPost } from '@/types/domain';
 import { hasTalks } from '@/lib/talks';
+import { hasEntries } from '@/lib/whatChanged';
 
 const mediumPosts = mediumPostsRaw as MediumPost[];
 
@@ -24,6 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const talksEntries: MetadataRoute.Sitemap = hasTalks
     ? [{ url: `${baseUrl}/talks/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 }]
+    : [];
+
+  const whatChangedEntries: MetadataRoute.Sitemap = hasEntries
+    ? [{ url: `${baseUrl}/what-changed/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 }]
     : [];
 
   return [
@@ -94,6 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     ...talksEntries,
+    ...whatChangedEntries,
     ...postEntries,
   ];
 }
