@@ -9,6 +9,8 @@ export interface Talk {
   /** YYYY-MM-DD, YYYY-MM when the day is unknown, or YYYY when the month is unknown */
   date: string;
   url?: string;
+  /** Optional short note shown after the venue, in parentheses. */
+  note?: string;
   /** Optional: the line under the title. Written by Comms or CXO; absent until they give it. */
   description?: string;
 }

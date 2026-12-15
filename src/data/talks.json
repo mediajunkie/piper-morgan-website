@@ -21,10 +21,10 @@
     "url": "https://creators.spotify.com/pod/show/design-of-ai/episodes/21--Career-Reinvention-in-the-Age-of-Agentic-AI-Christian-Crumlish-e3oiicj"
   },
   {
-    "title": "This Moment We're In, episode 2",
-    "venue": "Podcast",
+    "title": "Building Piper Morgan: A Product Management Experiment in Agentic AI",
+    "venue": "This Moment We're In, episode 2",
     "kind": "podcast",
-    "date": "2026",
+    "date": "2026-03",
     "url": "https://www.youtube.com/watch?v=2CfXptU1kwM"
   },
   {
@@ -46,6 +46,7 @@
     "venue": "Rosenverse",
     "kind": "talk",
     "date": "2025-08",
-    "url": "https://rosenverse.rosenfeldmedia.com/videos/the-pygmalion-effect-in-which-a-vibe-coding-experiment-becomes-a-million-lines"
+    "url": "https://rosenverse.rosenfeldmedia.com/videos/the-pygmalion-effect-in-which-a-vibe-coding-experiment-becomes-a-million-lines",
+    "note": "membership may be required"
   }
 ]
