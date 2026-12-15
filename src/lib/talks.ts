@@ -6,19 +6,21 @@ export interface Talk {
   title: string;
   venue: string;
   kind: TalkKind;
-  /** YYYY-MM-DD, or YYYY-MM when the day is unknown */
+  /** YYYY-MM-DD, YYYY-MM when the day is unknown, or YYYY when the month is unknown */
   date: string;
   url?: string;
-  description: string;
+  /** Optional: the line under the title. Written by Comms or CXO; absent until they give it. */
+  description?: string;
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export const KIND_LABEL: Record<TalkKind, string> = { talk: 'Talk', podcast: 'Podcast', panel: 'Panel' };
 
-/** "September 17, 2026", or "September 2026" when the day is unknown. Parsed by hand: no timezone shift. */
+/** "September 17, 2026", "September 2026" when the day is unknown, "2026" when the month is too. Parsed by hand: no timezone shift. */
 export function formatTalkDate(date: string): string {
   const [y, m, d] = date.split('-');
+  if (!m) return y;
   const month = MONTHS[Number(m) - 1];
   return d ? `${month} ${Number(d)}, ${y}` : `${month} ${y}`;
 }

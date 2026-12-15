@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "title": "Hilarious Tales of Failure: What a Year of Building With AI Actually Taught Me",
+    "venue": "Chicago Camps: Leadership By Design",
+    "kind": "talk",
+    "date": "2026-09",
+    "url": "https://chicagocamps.org/christian-crumlish-hilarious-tales-of-failure-what-a-year-of-building-with-ai-taught-me/"
+  },
+  {
+    "title": "Let AI Kill Your Product",
+    "venue": "Product Coffee",
+    "kind": "panel",
+    "date": "2026-09",
+    "url": "https://www.youtube.com/watch?v=6o0bpdv55Fc"
+  },
+  {
+    "title": "Career Reinvention in the Age of Agentic AI",
+    "venue": "Product Impact",
+    "kind": "podcast",
+    "date": "2026-09",
+    "url": "https://creators.spotify.com/pod/show/design-of-ai/episodes/21--Career-Reinvention-in-the-Age-of-Agentic-AI-Christian-Crumlish-e3oiicj"
+  },
+  {
+    "title": "This Moment We're In, episode 2",
+    "venue": "Podcast",
+    "kind": "podcast",
+    "date": "2026",
+    "url": "https://www.youtube.com/watch?v=2CfXptU1kwM"
+  },
+  {
+    "title": "Ethics as Information Architecture: Why AI Safety Requires IA Thinking",
+    "venue": "Information Architecture Conference",
+    "kind": "talk",
+    "date": "2026",
+    "url": "https://www.theiaconference.com/person/christian-crumlish/"
+  },
+  {
+    "title": "AI Means Product Needs UX More than Ever",
+    "venue": "Finding Our Way (episode 63)",
+    "kind": "podcast",
+    "date": "2025-11",
+    "url": "https://findingourway.design/2025/11/01/63-ai-means-product-needs-ux-more-than-ever-ft-christian-crumlish/"
+  },
+  {
+    "title": "The Pygmalion Effect: building Piper Morgan",
+    "venue": "Rosenverse",
+    "kind": "talk",
+    "date": "2025-08",
+    "url": "https://rosenverse.rosenfeldmedia.com/videos/the-pygmalion-effect-in-which-a-vibe-coding-experiment-becomes-a-million-lines"
+  }
+]

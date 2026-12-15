@@ -51,7 +51,7 @@ export default function TalksPage() {
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       {KIND_LABEL[t.kind]} · {t.venue} · <time dateTime={t.date}>{formatTalkDate(t.date)}</time>
                     </p>
-                    <p className="mt-1 text-gray-700 dark:text-gray-300">{t.description}</p>
+                    {t.description && <p className="mt-1 text-gray-700 dark:text-gray-300">{t.description}</p>}
                   </li>
                 ))}
             </ul>
