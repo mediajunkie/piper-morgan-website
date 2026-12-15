@@ -89,7 +89,7 @@ export default function AboutPage() {
                     <Link href="/talks" className="text-primary-teal-text dark:text-primary-teal hover:underline">
                       Talks and appearances
                     </Link>
-                    : where xian has spoken about this work.
+                    : conference talks, panels and podcasts where xian has spoken.
                   </p>
                 )}
               </div>

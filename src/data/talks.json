@@ -32,7 +32,8 @@
     "venue": "Information Architecture Conference",
     "kind": "talk",
     "date": "2026",
-    "url": "https://www.theiaconference.com/person/christian-crumlish/"
+    "url": "https://www.theiaconference.com/person/christian-crumlish/",
+    "note": "no recording"
   },
   {
     "title": "AI Means Product Needs UX More than Ever",
@@ -47,6 +48,6 @@
     "kind": "talk",
     "date": "2025-08",
     "url": "https://rosenverse.rosenfeldmedia.com/videos/the-pygmalion-effect-in-which-a-vibe-coding-experiment-becomes-a-million-lines",
-    "note": "membership may be required"
+    "note": "membership may be required to watch"
   }
 ]
