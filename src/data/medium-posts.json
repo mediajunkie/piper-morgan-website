@@ -1,5 +1,27 @@
 [
   {
+    "title": "Weekly Ship #073: Doors Open",
+    "excerpt": "December 4–10, 2026 The team met all five goals in sprint 3 of the Production milestone, and even two more goals added in the second week of the sprint. We lifted the hold on beta invitations and sent out signup codes to six people on the waiting list, along with an update for our existing tester...",
+    "url": "/blog/weekly-ship-073-doors-open",
+    "slug": "weekly-ship-073-doors-open",
+    "publishedAt": "Dec 15, 2026",
+    "publishedAtISO": "2026-12-15T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-f514bd4bc6ad",
+    "featuredImage": "/assets/blog-images/piper-ship.webp",
+    "thumbnail": "/assets/blog-images/piper-ship.webp",
+    "imageAlt": "A child and a crew of robots checking each other's work on a boat.",
+    "imageCaption": "",
+    "category": "ship",
+    "cluster": "the-beta",
+    "workDate": "Dec 4, 2026",
+    "workDateISO": "2026-12-04T19:00:00.000Z"
+  },
+  {
     "title": "Taking Out the Tripwire",
     "excerpt": "November 13–26, 2026 As I've written here in the past (Why Ethics Can't Be an Afterthought), Piper Morgan has some ethical boundaries baked into its architecture. This includes five types of conversations Piper will decline to participate in: harassment, crossing professional boundaries, crossing...",
     "url": "/blog/taking-out-the-tripwire",
@@ -19,7 +41,8 @@
     "category": "insight",
     "cluster": "the-beta",
     "workDate": "Nov 13, 2026",
-    "workDateISO": "2026-11-13T19:00:00.000Z"
+    "workDateISO": "2026-11-13T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Stop the Presses!",
