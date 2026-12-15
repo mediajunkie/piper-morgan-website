@@ -5,6 +5,9 @@ import { formatTalkDate } from '@/lib/talks';
 
 const canonicalUrl = 'https://pipermorgan.ai/what-changed/';
 const intro = 'What has changed in Piper, newest first.';
+// CXO's wording (12-15), before the first entry; Comms adds the release-notes line once 2532's channel exists.
+const scope =
+  'These notes cover the Piper Morgan beta we run for you. If you run your own copy, it may not have every change listed here.';
 
 export const metadata: Metadata = {
   title: 'What changed | Piper Morgan',
@@ -23,7 +26,8 @@ export default function WhatChangedPage() {
         <h1 className="text-4xl md:text-5xl font-bold font-display text-text-dark dark:text-dark-text mb-4">
           What changed
         </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 mb-10">{intro}</p>
+        <p className="text-lg text-gray-600 dark:text-gray-400 mb-4">{intro}</p>
+        <p className="text-gray-700 dark:text-gray-300 mb-10">{scope}</p>
 
         {entries.map((entry) => (
           <section key={entry.date} aria-labelledby={`entry-${entry.date}`} className="mb-10">
