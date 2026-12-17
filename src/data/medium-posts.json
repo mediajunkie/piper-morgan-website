@@ -1,5 +1,27 @@
 [
   {
+    "title": "What the Beta Is Teaching Us",
+    "excerpt": "November 17 – December 3, 2026 After a long, strange winding road, the beta opened October 31. Then new invitations were on hold from November 4 and it was another month before I lifted that hold. Most of the active testers on the beta, even now, are me and the agent team (not to take away from a...",
+    "url": "/blog/what-the-beta-is-teaching-us",
+    "slug": "what-the-beta-is-teaching-us",
+    "publishedAt": "Dec 17, 2026",
+    "publishedAtISO": "2026-12-17T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-3a6a04ba5962",
+    "featuredImage": "/assets/blog-images/what-the-beta-is-teaching-us.webp",
+    "thumbnail": "/assets/blog-images/what-the-beta-is-teaching-us.webp",
+    "imageAlt": "Three hard-hatted builders ride a roller coaster downhill. A human grips the safety bar in delighted terror while one translucent AI agent calmly takes notes and another peers anxiously ahead.",
+    "imageCaption": "\"I'm learning a lot!\"",
+    "category": "building",
+    "cluster": "the-beta",
+    "workDate": "Nov 17, 2026",
+    "workDateISO": "2026-11-17T19:00:00.000Z"
+  },
+  {
     "title": "Weekly Ship #073: Doors Open",
     "excerpt": "December 4–10, 2026 The team met all five goals in sprint 3 of the Production milestone, and even two more goals added in the second week of the sprint. We lifted the hold on beta invitations and sent out signup codes to six people on the waiting list, along with an update for our existing tester...",
     "url": "/blog/weekly-ship-073-doors-open",
@@ -19,7 +41,8 @@
     "category": "ship",
     "cluster": "the-beta",
     "workDate": "Dec 4, 2026",
-    "workDateISO": "2026-12-04T19:00:00.000Z"
+    "workDateISO": "2026-12-04T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Taking Out the Tripwire",
