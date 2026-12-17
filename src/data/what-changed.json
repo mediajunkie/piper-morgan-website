@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "date": "2026-12-16",
+    "lines": [
+      "\"What changed?\" answers truthfully, in your time zone.",
+      "Ordinary words no longer trip a refusal.",
+      "Errors and refusals are in plain language.",
+      "Act on the list Piper just showed you.",
+      "Piper shows the exact GitHub change before writing it; a no changes nothing.",
+      "Upload a Word file and have Piper read it.",
+      "GitHub through Piper's own App, and it stays connected.",
+      "Deleting a to-do or a conversation asks you first.",
+      "A daily spending limit on your own key (tested with Anthropic keys so far)."
+    ]
+  }
+]
