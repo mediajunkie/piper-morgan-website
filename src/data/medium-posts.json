@@ -1,5 +1,27 @@
 [
   {
+    "title": "It's Not a Plan If You Don't Read It First",
+    "excerpt": "November 28–29, 2026 Testing Piper Morgan requires using my own Anthropic and OpenAI accounts' APIs, which has a cost associated with it. Today, much of the cost is covered by credits (as long as I stay on budget), but there's no guarantee those economics will hold. For these reasons, when my age...",
+    "url": "/blog/its-not-a-plan-if-you-dont-read-it-first",
+    "slug": "its-not-a-plan-if-you-dont-read-it-first",
+    "publishedAt": "Dec 19, 2026",
+    "publishedAtISO": "2026-12-19T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-ad68cacb82e3",
+    "featuredImage": "/assets/blog-images/its-not-a-plan-if-you-dont-read-it-first.webp",
+    "thumbnail": "/assets/blog-images/its-not-a-plan-if-you-dont-read-it-first.webp",
+    "imageAlt": "A smiling, translucent AI barber offers a startled customer a choice of three hairstyles while already shaving a wide stripe down the middle of his long, wavy hair.",
+    "imageCaption": "\"I suggest option two!\"",
+    "category": "insight",
+    "cluster": "the-beta",
+    "workDate": "Nov 28, 2026",
+    "workDateISO": "2026-11-28T19:00:00.000Z"
+  },
+  {
     "title": "What the Beta Is Teaching Us",
     "excerpt": "November 17 – December 3, 2026 After a long, strange winding road, the beta opened October 31. Then new invitations were on hold from November 4 and it was another month before I lifted that hold. Most of the active testers on the beta, even now, are me and the agent team (not to take away from a...",
     "url": "/blog/what-the-beta-is-teaching-us",
@@ -19,7 +41,8 @@
     "category": "building",
     "cluster": "the-beta",
     "workDate": "Nov 17, 2026",
-    "workDateISO": "2026-11-17T19:00:00.000Z"
+    "workDateISO": "2026-11-17T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Weekly Ship #073: Doors Open",
