@@ -336,7 +336,7 @@ export default function PrivacyPolicy() {
                 
                 <div>
                   <h3 className="text-lg font-semibold text-text-dark">Analytics Data</h3>
-                  <p>Website analytics data is retained for up to 2 years for site improvement purposes.</p>
+                  <p>Google Analytics deletes the data about each visit to this site after 2 months, and the data tied to a returning visitor 2 months after their last visit. Its standard summary reports, such as visits per page, are aggregate counts and aren&apos;t affected by that setting.</p>
                 </div>
                 
                 <div>
