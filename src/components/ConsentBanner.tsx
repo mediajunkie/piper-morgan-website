@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   CONSENT_OPEN_EVENT,
   effectiveChoice,
+  gpcSignalOn,
+  readStoredChoice,
   storeChoice,
   type ConsentChoice,
 } from '@/lib/consent';
@@ -14,6 +16,7 @@ import { consentCopy } from '@/lib/consentCopy';
 // the page stays usable and focus is not trapped. Opened again from the footer link.
 export function ConsentBanner() {
   const [open, setOpen] = useState(false);
+  const [state, setState] = useState<string | null>(null);
   const regionRef = useRef<HTMLElement>(null);
   const focusOnOpen = useRef(false);
 
@@ -22,6 +25,11 @@ export function ConsentBanner() {
     if (effectiveChoice() === null) setOpen(true);
     const reopen = () => {
       focusOnOpen.current = true;
+      // When reopened, say where things stand first.
+      const stored = readStoredChoice();
+      if (stored === 'granted') setState(consentCopy.stateOn);
+      else if (stored === 'denied') setState(consentCopy.stateOff);
+      else setState(gpcSignalOn() ? consentCopy.stateGpc : null);
       setOpen(true);
     };
     window.addEventListener(CONSENT_OPEN_EVENT, reopen);
@@ -55,9 +63,9 @@ export function ConsentBanner() {
     >
       <div className="site-container py-4 md:flex md:items-center md:justify-between md:gap-6">
         <div className="mb-4 md:mb-0 md:max-w-3xl">
-          <h2 className="text-base font-semibold">{consentCopy.heading}</h2>
+          {state && <p className="text-sm font-semibold mb-1">{state}</p>}
           <p className="text-sm text-gray-200">
-            {consentCopy.body}{' '}
+            <strong className="text-white">{consentCopy.lead}</strong> {consentCopy.body}{' '}
             <Link href="/privacy" className="underline text-white hover:text-primary-teal-text">
               {consentCopy.privacyLinkText}
             </Link>

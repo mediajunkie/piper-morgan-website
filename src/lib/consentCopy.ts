@@ -1,12 +1,16 @@
 // The words a visitor reads in the consent banner and footer link.
-// DRAFT: CXO owns these (2063 finding 2). Edit here only; nothing else holds the text.
+// CXO owns these (2063 finding 2; draft V1 in the CXO mail of 2026-12-19, not yet final).
+// Edit here only; nothing else holds the text.
 export const consentCopy = {
   regionLabel: 'Analytics cookies',
-  heading: 'Analytics cookies',
-  body:
-    'We would like to use Google Analytics cookies to count visits to this site. They stay off unless you accept. You can change your mind at any time.',
-  privacyLinkText: 'How we use data',
-  accept: 'Accept analytics cookies',
-  decline: 'Decline analytics cookies',
-  footerLink: 'Cookie settings',
+  lead: "We'd like to count visits with Google Analytics.",
+  body: "It sets cookies on your device, so it stays off unless you say yes. We don't load it until you choose.",
+  privacyLinkText: 'Privacy policy',
+  accept: 'Accept analytics',
+  decline: 'Decline analytics',
+  footerLink: 'Cookie choices',
+  stateOn: 'Analytics is on.',
+  stateOff: 'Analytics is off.',
+  stateGpc:
+    'Your browser is asking sites not to track you, so analytics is off. You can turn it on here.',
 } as const;
