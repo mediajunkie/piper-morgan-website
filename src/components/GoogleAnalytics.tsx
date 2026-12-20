@@ -1,64 +1,74 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect } from 'react';
-import { initGA, trackPageView, GA_MEASUREMENT_ID } from '@/lib/analytics';
+import { useEffect, useState } from 'react';
+import { initGA, trackPageView, updateConsent, GA_MEASUREMENT_ID } from '@/lib/analytics';
+import {
+  CONSENT_CHANGED_EVENT,
+  clearAnalyticsCookies,
+  effectiveChoice,
+  type ConsentChoice,
+} from '@/lib/consent';
 
+// Opt-in analytics (2063 finding 2). Consent defaults to denied with no network request.
+// Google's script is not requested until the person accepts; a later decline switches
+// storage off again and removes the cookies.
 export function GoogleAnalytics() {
-  // Don't render if no measurement ID is configured
+  const [choice, setChoice] = useState<ConsentChoice | null>(null);
+
+  useEffect(() => {
+    setChoice(effectiveChoice());
+    const onChange = (event: Event) => {
+      const next = (event as CustomEvent<ConsentChoice>).detail;
+      setChoice(next);
+      if (next === 'denied') {
+        updateConsent(false);
+        clearAnalyticsCookies();
+      } else {
+        updateConsent(true);
+      }
+    };
+    window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
+  }, []);
+
   if (!GA_MEASUREMENT_ID) {
     return null;
   }
 
-  const handleLoad = () => {
-    initGA();
-    trackPageView();
-  };
-
-  // Track page views on route changes (for SPA behavior)
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      // Track initial page view after GA loads
-      const timer = setTimeout(() => {
-        trackPageView();
-      }, 100);
-
-      return () => clearTimeout(timer);
-    }
-  }, []);
+  const granted = choice === 'granted';
 
   return (
     <>
-      {/* Load Google Analytics script */}
+      {/* Denied by default; sets the dataLayer only, so nothing is requested or stored. */}
       <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        onLoad={handleLoad}
-      />
-      
-      {/* Initialize with privacy-compliant defaults */}
-      <Script
-        id="google-analytics-init"
+        id="google-analytics-consent-default"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
-            // Privacy-first consent defaults
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
-            
-            // Default consent state. Analytics storage is GRANTED from first load (no opt-in control exists),
-            // advertising storage is denied. The old comment here said denied-until-opt-in and was wrong (2063 packet).
             gtag('consent', 'default', {
-              'analytics_storage': 'granted',
+              'analytics_storage': 'denied',
               'ad_storage': 'denied',
-              'ad_user_data': 'denied', 
+              'ad_user_data': 'denied',
               'ad_personalization': 'denied'
             });
-            
-            console.log('🔒 GA4 privacy defaults set');
           `,
         }}
       />
+      {granted && (
+        <Script
+          id="google-analytics-loader"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          onLoad={() => {
+            updateConsent(true);
+            initGA();
+            trackPageView();
+          }}
+        />
+      )}
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { hasTalks } from '@/lib/talks';
+import CookieSettingsLink from '@/components/CookieSettingsLink';
 
 interface FooterLink {
   label: string;
@@ -84,6 +85,9 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsLink />
+              </li>
             </ul>
           </div>
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ClientLayout } from '@/components/ClientLayout';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import ConsentBanner from '@/components/ConsentBanner';
 import { getDefaultWebsiteContent } from '@/lib/domain-utils';
 
 const websiteContent = getDefaultWebsiteContent();
@@ -190,6 +191,7 @@ export default function RootLayout({
           {children}
         </ClientLayout>
         <GoogleAnalytics />
+        <ConsentBanner />
       </body>
     </html>
   );
