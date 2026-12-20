@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
               <h3 className="text-xl font-semibold text-text-dark mb-3">
                 Website Analytics
               </h3>
-              <p className="mb-4">We use Google Analytics 4 with privacy-friendly settings to understand how visitors use our site:</p>
+              <p className="mb-4">If you accept analytics in the cookie banner, we use Google Analytics 4 with privacy-friendly settings to understand how visitors use our site:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
                 <li>Pages visited and time spent on site</li>
                 <li>Referring websites and search terms</li>
@@ -351,9 +351,10 @@ export default function PrivacyPolicy() {
                 Cookies and Tracking
               </h2>
               
-              <p className="mb-4">Our website uses a few cookies:</p>
+              <p className="mb-4">Our website can set these cookies:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
-                <li><strong>Analytics cookies:</strong> Google Analytics 4 sets two cookies, _ga and _ga_SVPLRHEEBP, when a page first loads. They count visits and tell a returning visitor from a new one, and they last about 400 days. We don&apos;t use them for advertising.</li>
+                <li><strong>Analytics cookies:</strong> only if you accept them. Then Google Analytics 4 sets two cookies, _ga and _ga_SVPLRHEEBP. They count visits and tell a returning visitor from a new one, and they last about 400 days. If you turn analytics off later, we remove them from your browser. We don&apos;t use them for advertising.</li>
+                <li><strong>Your choice:</strong> We remember your choice in your browser, not in a cookie, and it holds only your answer. You can change it at any time with the Cookie choices link at the bottom of every page. If your browser sends a Global Privacy Control signal, we treat it as a decline until you choose otherwise. If you then accept, your choice stands. Until you accept, Google Analytics isn&apos;t loaded. Your browser also keeps your light or dark display setting. Neither is sent to us.</li>
                 <li><strong>No advertising cookies:</strong> We don&apos;t use cookies for advertising or to follow you across other sites.</li>
                 <li><strong>No advertising trackers:</strong> We don&apos;t embed social media widgets or advertising networks.</li>
               </ul>
@@ -365,7 +366,7 @@ export default function PrivacyPolicy() {
               </h2>
               
               <p className="mb-4">
-                Your data may be processed in the United States by our service providers (Buttondown, Vercel). These providers comply with appropriate data protection safeguards:
+                Your data may be processed in the United States by our service providers (Buttondown, Vercel, and Google if you accept analytics). These providers comply with appropriate data protection safeguards:
               </p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
                 <li>Standard Contractual Clauses (SCCs) for GDPR compliance</li>

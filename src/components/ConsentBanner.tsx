@@ -43,6 +43,22 @@ export function ConsentBanner() {
     }
   }, [open]);
 
+  // While the banner is up, keep the end of the page reachable above it (it is fixed to the bottom).
+  useEffect(() => {
+    if (!open) return;
+    const el = regionRef.current;
+    if (!el) return;
+    const apply = () => {
+      document.body.style.paddingBottom = `${el.offsetHeight}px`;
+    };
+    apply();
+    window.addEventListener('resize', apply);
+    return () => {
+      window.removeEventListener('resize', apply);
+      document.body.style.paddingBottom = '';
+    };
+  }, [open]);
+
   const choose = useCallback((choice: ConsentChoice) => {
     storeChoice(choice);
     setOpen(false);

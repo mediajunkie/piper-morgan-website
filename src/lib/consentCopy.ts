@@ -1,9 +1,9 @@
 // The words a visitor reads in the consent banner and footer link.
-// CXO owns these (2063 finding 2; draft V1 in the CXO mail of 2026-12-19, not yet final).
+// CXO owns these (2063 finding 2; final words in the CXO mail 01MA8EF175).
 // Edit here only; nothing else holds the text.
 export const consentCopy = {
   regionLabel: 'Analytics cookies',
-  lead: "We'd like to count visits with Google Analytics.",
+  lead: "We'd like to use Google Analytics to see how people use this site.",
   body: "It sets cookies on your device, so it stays off unless you say yes. We don't load it until you choose.",
   privacyLinkText: 'Privacy policy',
   accept: 'Accept analytics',
