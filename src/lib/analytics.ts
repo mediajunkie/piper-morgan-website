@@ -1,4 +1,5 @@
 // Google Analytics 4 Integration
+import { effectiveChoice } from './consent';
 // Privacy-compliant implementation for static export
 
 declare global {
@@ -13,6 +14,21 @@ declare global {
 }
 
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
+// Events are sent only after the person has accepted. Before that (or after a decline) the
+// data layer would otherwise queue them and Google would send the queue on a later Accept.
+function canTrack(): boolean {
+  return effectiveChoice() === 'granted';
+}
+
+// Google's per-property switch: while true, gtag.js sends nothing for this measurement id,
+// even if its script is already on the page (a decline after an accept, in the same page view).
+export function setAnalyticsDisabled(disabled: boolean) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined') {
+    return;
+  }
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = disabled;
+}
 
 // Initialize Google Analytics
 export function initGA() {
@@ -54,7 +70,7 @@ export function initGA() {
 
 // Track page views
 export function trackPageView(url?: string, title?: string) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag || !canTrack()) {
     return;
   }
 
@@ -67,7 +83,7 @@ export function trackPageView(url?: string, title?: string) {
 
 // Track newsletter signups with source attribution
 export function trackNewsletterSignup(source: string, method: string = 'website_form') {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag || !canTrack()) {
     return;
   }
 
@@ -84,7 +100,7 @@ export function trackNewsletterSignup(source: string, method: string = 'website_
 
 // Track blog post clicks
 export function trackBlogClick(postTitle: string, postUrl: string, source: string = 'blog_page') {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag || !canTrack()) {
     return;
   }
 
@@ -102,7 +118,7 @@ export function trackBlogClick(postTitle: string, postUrl: string, source: strin
 
 // Track CTA button clicks
 export function trackCTAClick(ctaText: string, ctaUrl: string, source: string) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag || !canTrack()) {
     return;
   }
 
@@ -120,7 +136,7 @@ export function trackCTAClick(ctaText: string, ctaUrl: string, source: string) {
 
 // Track scroll depth (for engagement measurement)
 export function trackScrollDepth(depth: number, page: string) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag || !canTrack()) {
     return;
   }
 
@@ -139,7 +155,7 @@ export function trackWebVitals(metric: {
   id: string;
   rating: 'good' | 'needs-improvement' | 'poor';
 }) {
-  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag) {
+  if (!GA_MEASUREMENT_ID || typeof window === 'undefined' || !window.gtag || !canTrack()) {
     return;
   }
 

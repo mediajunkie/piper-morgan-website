@@ -9,6 +9,10 @@ export const CONSENT_STORAGE_KEY = 'pm-analytics-consent';
 export const CONSENT_CHANGED_EVENT = 'pm-consent-changed';
 export const CONSENT_OPEN_EVENT = 'pm-consent-open';
 
+// The choice made in this page view. Used when storage is blocked, so an Accept or a Decline
+// still applies until the page is left.
+let memoryChoice: ConsentChoice | null = null;
+
 // What the person chose, or null when they have not chosen (or storage is unavailable).
 export function readStoredChoice(): ConsentChoice | null {
   if (typeof window === 'undefined') return null;
@@ -27,6 +31,7 @@ export function gpcSignalOn(): boolean {
 
 // The choice that applies right now: an explicit choice wins, then GPC (a decline), else none.
 export function effectiveChoice(): ConsentChoice | null {
+  if (memoryChoice) return memoryChoice;
   const stored = readStoredChoice();
   if (stored) return stored;
   return gpcSignalOn() ? 'denied' : null;
@@ -34,6 +39,7 @@ export function effectiveChoice(): ConsentChoice | null {
 
 export function storeChoice(choice: ConsentChoice): void {
   if (typeof window === 'undefined') return;
+  memoryChoice = choice;
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
   } catch {
@@ -62,4 +68,9 @@ export function clearAnalyticsCookies(): void {
     }
     document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
   }
+}
+
+// For tests: forget the choice made in this page view.
+export function resetMemoryChoiceForTests(): void {
+  memoryChoice = null;
 }
