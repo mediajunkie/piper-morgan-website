@@ -17,7 +17,11 @@ export function GoogleAnalytics() {
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
 
   useEffect(() => {
-    setChoice(effectiveChoice());
+    const current = effectiveChoice();
+    setChoice(current);
+    // No accept on record (first visit, a decline, or Global Privacy Control): expire any
+    // _ga cookies an earlier version of the site set, so "off unless you say yes" holds.
+    if (current !== 'granted') clearAnalyticsCookies();
     const onChange = (event: Event) => {
       const next = (event as CustomEvent<ConsentChoice>).detail;
       setChoice(next);
