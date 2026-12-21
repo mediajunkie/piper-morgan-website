@@ -45,7 +45,7 @@ export default function Terms() {
           <div className="prose prose-lg max-w-none space-y-8 text-text-light">
             <div className="bg-primary-teal/10 p-6 rounded-lg mb-8">
               <p className="text-text-dark font-medium mb-2">
-                <strong>Last updated:</strong> December 12, 2026
+                <strong>Last updated:</strong> December 21, 2026
               </p>
               <p className="text-text-dark">
                 For how we handle personal information on this website, see our <a href="/privacy/" className="text-primary-teal-text hover:underline">Privacy Policy</a>.
