@@ -240,7 +240,7 @@ export default function PrivacyPolicy() {
                 <li><strong>Conversations.</strong> When you delete a conversation, Piper removes it right away: its messages, what Piper remembered from it, and any standup you gave in it. Anything Piper made for you in it, such as a saved document, stays in your documents. Piper&apos;s backups can still hold a copy for up to about five days after you delete. We don&apos;t use them for anything but restoring after a failure. Piper keeps a short record each time it runs a safety check on a message: what kind of check it was, whether it flagged anything, and how long the message was. When you delete a conversation, any words in that record go, and none of your words stay in it. Piper deletes these records after 90 days. A trash, where you could set things aside and empty it later, isn&apos;t planned yet.</li>
                 <li><strong>Your whole account.</strong> There&apos;s no way to delete your account inside Piper yet. We plan to add one. Until then, email{' '}
                   <a href="mailto:support@pipermorgan.ai" className="text-primary-teal-text hover:underline">support@pipermorgan.ai</a>{' '}
-                  and we&apos;ll delete your account and everything in it within 14 days.</li>
+                  and we&apos;ll delete your account and the data attached to it within 14 days. We keep only a note that your invite code was used, and when, with nothing that links it to you. If it will take longer, we&apos;ll tell you.</li>
               </ul>
             </section>
 
@@ -411,7 +411,7 @@ export default function PrivacyPolicy() {
               <div className="space-y-2">
                 <p><strong>Email:</strong> <a href="mailto:privacy@pipermorgan.ai" className="text-primary-teal-text hover:underline">privacy@pipermorgan.ai</a></p>
                 <p><strong>Website:</strong> <a href="https://pipermorgan.ai" className="text-primary-teal-text hover:underline">https://pipermorgan.ai</a></p>
-                <p><strong>Response Time:</strong> We aim to respond to privacy inquiries within 7 business days</p>
+                <p><strong>Response Time:</strong> We aim to respond to privacy questions within 7 business days, and we&apos;ll tell you if it will take longer.</p>
               </div>
             </section>
           </div>
