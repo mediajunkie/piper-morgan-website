@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
               <h3 className="text-xl font-semibold text-text-dark mb-3">
                 Website Analytics
               </h3>
-              <p className="mb-4">We use Google Analytics 4 with privacy-friendly settings to understand how visitors use our site:</p>
+              <p className="mb-4">Google Analytics is off on this site for now, until we can ask you first. When it&apos;s on, it uses privacy-friendly settings and measures:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
                 <li>Pages visited and time spent on site</li>
                 <li>Referring websites and search terms</li>
@@ -351,9 +351,9 @@ export default function PrivacyPolicy() {
                 Cookies and Tracking
               </h2>
               
-              <p className="mb-4">Our website uses a few cookies:</p>
+              <p className="mb-4">Our website doesn&apos;t set cookies for visitors right now:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
-                <li><strong>Analytics cookies:</strong> Google Analytics 4 sets two cookies, _ga and _ga_SVPLRHEEBP, when a page first loads. They count visits and tell a returning visitor from a new one, and they last about 400 days. We don&apos;t use them for advertising.</li>
+                <li><strong>Analytics cookies:</strong> none while Google Analytics is off. If you visited before, your browser may still hold the two it set earlier, _ga and _ga_SVPLRHEEBP, which last about 400 days. You can clear them in your browser settings.</li>
                 <li><strong>No advertising cookies:</strong> We don&apos;t use cookies for advertising or to follow you across other sites.</li>
                 <li><strong>No advertising trackers:</strong> We don&apos;t embed social media widgets or advertising networks.</li>
               </ul>
