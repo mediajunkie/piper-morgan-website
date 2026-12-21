@@ -5,8 +5,12 @@ import { useEffect } from 'react';
 import { initGA, trackPageView, GA_MEASUREMENT_ID } from '@/lib/analytics';
 
 export function GoogleAnalytics() {
-  // Don't render if no measurement ID is configured
-  if (!GA_MEASUREMENT_ID) {
+  // Analytics are off until the opt-in banner is live (xian's 2063 answer, A1 with B1).
+  // Nothing loads from Google and no cookie is set. The tracking helpers in lib/analytics.ts
+  // already do nothing when window.gtag is missing. The opt-in banner branch
+  // (web/analytics-consent-opt-in) replaces this: it loads Google only after Accept.
+  const ANALYTICS_OFF_UNTIL_BANNER = true;
+  if (ANALYTICS_OFF_UNTIL_BANNER || !GA_MEASUREMENT_ID) {
     return null;
   }
 
