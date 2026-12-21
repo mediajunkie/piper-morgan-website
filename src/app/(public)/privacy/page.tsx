@@ -56,7 +56,7 @@ export default function PrivacyPolicy() {
               <h3 className="text-xl font-semibold text-text-dark mb-3">
                 Website Analytics
               </h3>
-              <p className="mb-4">Google Analytics is off on this site for now, until we can ask you first. When it&apos;s on, it uses privacy-friendly settings and measures:</p>
+              <p className="mb-4">Google Analytics is off on this site for now, until we can ask you first. When we turn it on, it will use privacy-friendly settings and measure:</p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
                 <li>Pages visited and time spent on site</li>
                 <li>Referring websites and search terms</li>
