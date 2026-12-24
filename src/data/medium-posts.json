@@ -1,5 +1,27 @@
 [
   {
+    "title": "Second Opinions",
+    "excerpt": "December 4–17, 2026 Through contacts of one of this project's closest advisors, I was introduced to someone doing impressive work running and testing local models. We met recently to compare our bespoke approaches to deploying multiple agents and the experience was eye-opening. There were many pa...",
+    "url": "/blog/second-opinions",
+    "slug": "second-opinions",
+    "publishedAt": "Dec 24, 2026",
+    "publishedAtISO": "2026-12-24T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-3db9a00f612b",
+    "featuredImage": "/assets/blog-images/second-opinions.webp",
+    "thumbnail": "/assets/blog-images/second-opinions.webp",
+    "imageAlt": "A dentist examines a translucent, dolphin-like Piper's teeth while an AI agent dutifully takes notes.",
+    "imageCaption": "\"Pretty good for a first set of teeth!\"",
+    "category": "building",
+    "cluster": "the-beta",
+    "workDate": "Dec 4, 2026",
+    "workDateISO": "2026-12-04T19:00:00.000Z"
+  },
+  {
     "title": "Weekly Ship #074: Root Causes",
     "excerpt": "December 11–17, 2026 This was the first week of Sprint 4 of the Production milestone. Two of six goals met so far (a same-behavior rule for Anthropic and OpenAI, projects and documents planning settled), three in progress (fixes from an outside review, supporting the latest group of beta testers,...",
     "url": "/blog/weekly-ship-074-root-causes",
@@ -19,7 +41,8 @@
     "category": "ship",
     "cluster": "the-beta",
     "workDate": "Dec 11, 2026",
-    "workDateISO": "2026-12-11T19:00:00.000Z"
+    "workDateISO": "2026-12-11T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "It's Not a Plan If You Don't Read It First",
