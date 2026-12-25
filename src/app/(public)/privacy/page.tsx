@@ -89,7 +89,7 @@ export default function PrivacyPolicy() {
                 Website Improvement
               </h3>
               <p className="mb-6">
-                We use analytics data to improve our content and the site.
+                When analytics is on, we&apos;ll use it to improve our content and the site.
               </p>
             </section>
 
