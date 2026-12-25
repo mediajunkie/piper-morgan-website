@@ -1,5 +1,92 @@
 [
   {
+    "title": "Second Opinions",
+    "excerpt": "December 4–17, 2026 Through contacts of one of this project's closest advisors, I was introduced to someone doing impressive work running and testing local models. We met recently to compare our bespoke approaches to deploying multiple agents and the experience was eye-opening. There were many pa...",
+    "url": "/blog/second-opinions",
+    "slug": "second-opinions",
+    "publishedAt": "Dec 24, 2026",
+    "publishedAtISO": "2026-12-24T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-3db9a00f612b",
+    "featuredImage": "/assets/blog-images/second-opinions.webp",
+    "thumbnail": "/assets/blog-images/second-opinions.webp",
+    "imageAlt": "A dentist examines a translucent, dolphin-like Piper's teeth while an AI agent dutifully takes notes.",
+    "imageCaption": "\"Pretty good for a first set of teeth!\"",
+    "category": "building",
+    "cluster": "the-beta",
+    "workDate": "Dec 4, 2026",
+    "workDateISO": "2026-12-04T19:00:00.000Z"
+  },
+  {
+    "title": "Weekly Ship #074: Root Causes",
+    "excerpt": "December 11–17, 2026 This was the first week of Sprint 4 of the Production milestone. Two of six goals met so far (a same-behavior rule for Anthropic and OpenAI, projects and documents planning settled), three in progress (fixes from an outside review, supporting the latest group of beta testers,...",
+    "url": "/blog/weekly-ship-074-root-causes",
+    "slug": "weekly-ship-074-root-causes",
+    "publishedAt": "Dec 22, 2026",
+    "publishedAtISO": "2026-12-22T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-acf97b0c8aed",
+    "featuredImage": "/assets/blog-images/piper-ship.webp",
+    "thumbnail": "/assets/blog-images/piper-ship.webp",
+    "imageAlt": "A child and a crew of robots checking each other's work on a boat.",
+    "imageCaption": "",
+    "category": "ship",
+    "cluster": "the-beta",
+    "workDate": "Dec 11, 2026",
+    "workDateISO": "2026-12-11T19:00:00.000Z",
+    "featured": false
+  },
+  {
+    "title": "It's Not a Plan If You Don't Read It First",
+    "excerpt": "November 28–29, 2026 Testing Piper Morgan requires using my own Anthropic and OpenAI accounts' APIs, which has a cost associated with it. Today, much of the cost is covered by credits (as long as I stay on budget), but there's no guarantee those economics will hold. For these reasons, when my age...",
+    "url": "/blog/its-not-a-plan-if-you-dont-read-it-first",
+    "slug": "its-not-a-plan-if-you-dont-read-it-first",
+    "publishedAt": "Dec 19, 2026",
+    "publishedAtISO": "2026-12-19T19:00:00.000Z",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "blog-first-ad68cacb82e3",
+    "featuredImage": "/assets/blog-images/its-not-a-plan-if-you-dont-read-it-first.webp",
+    "thumbnail": "/assets/blog-images/its-not-a-plan-if-you-dont-read-it-first.webp",
+    "imageAlt": "A smiling, translucent AI barber offers a startled customer a choice of three hairstyles while already shaving a wide stripe down the middle of his long, wavy hair.",
+    "imageCaption": "\"I suggest option two!\"",
+    "category": "insight",
+    "cluster": "the-beta",
+    "workDate": "Nov 28, 2026",
+    "workDateISO": "2026-11-28T19:00:00.000Z",
+    "featured": false
+  },
+  {
+    "title": "It’s Not a Plan If You Don’t Read It First",
+    "excerpt": "“I suggest option 2!”November 28–29, 2026Testing Piper Morgan requires using my own Anthropic and OpenAI accounts’ APIs, which has a cost associated with it. Today, much of the cost is covered by credits (as long as I stay on budget), but there’s no guarantee those economics will hold.For these r...",
+    "url": "https://medium.com/building-piper-morgan/november-28-29-2026-803b3fe7c7ba?source=rss----982e21163f8b---4",
+    "publishedAt": "Dec 19, 2026",
+    "publishedAtISO": "Sat, 19 Dec 2026 16:42:00 GMT",
+    "author": "christian crumlish",
+    "readingTime": "5 min read",
+    "tags": [
+      "Building in Public"
+    ],
+    "guid": "https://medium.com/p/803b3fe7c7ba",
+    "featuredImage": "https://cdn-images-1.medium.com/max/1024/1*btLvHjfkTz_3g7S0-kUEzg.png",
+    "fullContent": "<figure><img alt=\"A smiling, translucent AI barber offers a startled customer a choice of three hairstyles while already shaving a wide stripe down the middle of his long, wavy hair.\" src=\"https://cdn-images-1.medium.com/max/1024/1*btLvHjfkTz_3g7S0-kUEzg.png\" /><figcaption>“I suggest option 2!”</figcaption></figure><p><em>November 28–29, 2026</em></p><p>Testing Piper Morgan requires using my own Anthropic and OpenAI accounts’ APIs, which has a cost associated with it. Today, much of the cost is covered by credits (as long as I stay on budget), but there’s no guarantee those economics will hold.</p><p>For these reasons, when my agents run paid tests (tests that cost my accounts money or credits), every test run starts with a PLANNED line that says what it will run, how many calls it will make, and what the test is expected to cost. The idea is that someone could read the plan and decide to stop the tests.</p><p>In late November an agent asked me to review and approve paid tests costing around $11. I said that was fine.</p><h3>Trying to stop a test</h3><p>Soon afterward, my chief architect agent (Arch) rejected the approach behind a test that my lead developer agent (Lead) was planning to run. Lead sent along the PLANNED line <em>and</em> started the test run all in the same command.</p><p>At this same time, Arch’s rejection already sat in Lead’s inbox, thus far unread. Meanwhile, my lead product agent (PPM) indicated the test was not a priority and my chief of staff (Exec) ruled that the team needed to hold off on new paid runs, seeing that the total cost for tests that day was being reported at $20.67.</p><h3>Funny money</h3><p>Lead only read those three messages after sending the results of the test, which cost $3.32, ending the day’s test expenses at $23.99. They followed up by promising to check the inbox after writing the PLANNED line and before running a planned test, separating the action itself from the pre-checks.</p><p>The next morning the team ran the costs by me and I reassured the agents that “the paid figure is fine,” told them we were still well within our credit budget, and lifted the hold on further testing. The new procedure came into play and every test run that day included a PLANNED line, a fresh check of the inbox, and an ACTUAL line after. That day topped out at $8.47, btw.</p><h3>Wait for the answer</h3><p>There’s a reason we don’t appreciate it when someone knocks on a door they’re already opening or signals a lane-change the moment they start cutting you off in traffic. Giving folks a heads-up implies you care about the response and you may change what you plan to do based on the response. Not waiting for a reply before acting reveals the check-in as theater, and a waste of time.</p><p>A plan that doesn’t get read before being put into action isn’t a real plan. Make sure you read the fine print before signing off on anything <em>and</em> make sure nothing is allowed until that approval comes first.</p><p><em>Next on Building Piper Morgan, “Second Opinions,” in which a fellow experimenter assesses my public repos using their own agent and sends us a bunch of useful feedback, including some security risks in our process (and we ready our terms of service for a legal review).</em></p><p><em>Have you ever asked for input, then taken action anyway, and later found out you should have waited? It’s bad when a person does it, but it’s downright perilous if you’ve set it up so your agents end up doing that. Where else might you be following a process designed to put a check on something that just gets a rubber-stamp no matter what? It may be time to do a quick review!</em></p><p><em>This insight post first appeared in the </em><a href=\"https://pipermorgan.ai/blog/its-not-a-plan-if-you-dont-read-it-first/\"><em>Building in Public blog</em></a><em> on the Piper Morgan website. For more on the project itself, see </em><a href=\"https://pipermorgan.ai/blog/whos-who-at-piper-morgan/\"><em>Who’s Who at Piper Morgan</em></a><em> and </em><a href=\"https://pipermorgan.ai/blog/piper-morgan-eras/\"><em>Piper Morgan Eras</em></a></p><img src=\"https://medium.com/_/stat?event=post.clientViewed&referrerSource=full_rss&postId=803b3fe7c7ba\" width=\"1\" height=\"1\" alt=\"\"><hr><p><a href=\"https://medium.com/building-piper-morgan/november-28-29-2026-803b3fe7c7ba\">It’s Not a Plan If You Don’t Read It First</a> was originally published in <a href=\"https://medium.com/building-piper-morgan\">Building Piper Morgan</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>",
+    "subtitle": "",
+    "canonicalLink": "https://medium.com/building-piper-morgan/november-28-29-2026-803b3fe7c7ba?source=rss----982e21163f8b---4",
+    "thumbnail": null,
+    "needsMetadata": true
+  },
+  {
     "title": "What the Beta Is Teaching Us",
     "excerpt": "November 17 – December 3, 2026 After a long, strange winding road, the beta opened October 31. Then new invitations were on hold from November 4 and it was another month before I lifted that hold. Most of the active testers on the beta, even now, are me and the agent team (not to take away from a...",
     "url": "/blog/what-the-beta-is-teaching-us",
@@ -19,7 +106,8 @@
     "category": "building",
     "cluster": "the-beta",
     "workDate": "Nov 17, 2026",
-    "workDateISO": "2026-11-17T19:00:00.000Z"
+    "workDateISO": "2026-11-17T19:00:00.000Z",
+    "featured": false
   },
   {
     "title": "Weekly Ship #073: Doors Open",

@@ -49,7 +49,7 @@ export default function TalksPage() {
                       )}
                     </h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                      {KIND_LABEL[t.kind]} · {t.venue}{t.note ? ` (${t.note})` : ''} · <time dateTime={t.date}>{formatTalkDate(t.date)}</time>
+                      {KIND_LABEL[t.kind]}{' '}<span aria-hidden="true">·</span>{' '}{t.venue}{t.note ? ` (${t.note})` : ''}{' '}<span aria-hidden="true">·</span>{' '}<time dateTime={t.date}>{formatTalkDate(t.date)}</time>
                     </p>
                     {t.description && <p className="mt-1 text-gray-700 dark:text-gray-300">{t.description}</p>}
                   </li>
