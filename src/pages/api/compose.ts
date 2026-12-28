@@ -34,7 +34,11 @@ import { ensureAdmin } from '@/lib/admin-auth';
 const PRODUCT_ROOT = process.env.PIPER_PRODUCT_ROOT
   || path.resolve(process.cwd(), '..', 'piper-morgan-product');
 
-const DONE_STATUSES = new Set(['published']);
+// A post is finished once it is published OR distributed (cross-posted). `distributed` is the
+// calendar's terminal status for almost every row; leaving it out made every post of the last
+// week look like an open draft, so the compose page named it as the "next post" (and the confirm
+// then fired for the real one).
+const DONE_STATUSES = new Set(['published', 'distributed']);
 
 function slugFromDraftPath(draftPath: string): string {
   return path.basename(draftPath, '.md');
