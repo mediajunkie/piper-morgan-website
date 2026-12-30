@@ -3,6 +3,7 @@
 import { ThemeProvider } from './ThemeProvider';
 import Navigation from './Navigation';
 import Footer from './Footer';
+import SiteNotice from './SiteNotice';
 
 interface ClientLayoutProps {
   children: React.ReactNode;
@@ -20,6 +21,7 @@ export function ClientLayout({ children }: ClientLayoutProps) {
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
+        <SiteNotice />
         <Navigation />
         <main id="main-content" role="main">
           {children}
