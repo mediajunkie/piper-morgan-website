@@ -24,7 +24,7 @@ export default function SiteNotice({
         borderBottom: '1px solid #B45309',
       }}
     >
-      <p style={{ margin: '0 auto', maxWidth: '75ch' }}>{text}</p>
+      <p style={{ margin: '0 auto', maxWidth: '75ch', color: 'inherit' }}>{text}</p>
     </div>
   );
 }
