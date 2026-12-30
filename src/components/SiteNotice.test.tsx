@@ -8,12 +8,13 @@ describe('SiteNotice', () => {
     expect(renderToStaticMarkup(<SiteNotice />)).toBe('');
   });
 
-  it("shows CXO's unreachable words, with a working mailto link, when raised", () => {
+  it("shows CXO's two sentences when raised, with no promise and no address", () => {
     const html = renderToStaticMarkup(<SiteNotice active text={SITE_NOTICE.text} />);
     expect(html).toContain('role="region"');
     expect(html).toContain('aria-label="Service notice"');
     expect(html).toContain("Piper isn&#x27;t reachable right now. We know, and we&#x27;re working on it.");
-    expect(html).toContain('href="mailto:support@pipermorgan.ai"');
-    expect(html).toContain("If it&#x27;s still down in an hour, email ");
+    expect(html).not.toContain('hour');
+    expect(html).not.toContain('support@');
+    expect(html).not.toContain('mailto');
   });
 });
