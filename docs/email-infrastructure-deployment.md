@@ -1,5 +1,7 @@
 # Email Infrastructure Deployment Guide
 
+> **RETIRED.** This self-hosted newsletter setup (its own database, verification and welcome mail) is no longer part of the site. Its API routes were removed in September 2025, the sign-up form now posts to Buttondown, and the unused mail module and its package were removed in the second dependency round. This guide is kept for history only.
+
 ## Overview
 
 The Piper Morgan website now includes a complete self-hosted email infrastructure that replaces ConvertKit direct integration. This provides superior functionality including real-time feedback, custom email templates, and full control over the subscriber experience.

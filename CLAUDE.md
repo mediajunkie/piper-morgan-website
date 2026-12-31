@@ -129,7 +129,7 @@ Components follow **Atomic Design** with full TypeScript definitions:
 
 A test file placed under `src/pages/` becomes a Next route. Keep tests elsewhere.
 
-External services: Buttondown/ConvertKit newsletter signup is a direct form submission, Google Analytics is client-side gtag.
+External services: the newsletter sign-up is a direct form submission to Buttondown (ConvertKit is no longer used), Google Analytics is client-side gtag. The site sends no mail of its own.
 
 ## Deployment Process
 
