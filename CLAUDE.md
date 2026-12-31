@@ -87,7 +87,7 @@ The codebase follows Domain-Driven Design with comprehensive type modeling:
 - `WebsiteContent`: Main aggregator for all site content
 - `BlogPost`: Medium RSS feed integration with local caching
 - `SEOMetadata`: Structured SEO data management
-- `Integration`: Configuration for external services (ConvertKit, Medium, Analytics)
+- `Integration`: Configuration type for external services (Medium, Analytics; it still lists ConvertKit, which the site no longer uses, and the newsletter is Buttondown)
 
 ## Blog Content System
 
@@ -129,7 +129,7 @@ Components follow **Atomic Design** with full TypeScript definitions:
 
 A test file placed under `src/pages/` becomes a Next route. Keep tests elsewhere.
 
-External services: Buttondown/ConvertKit newsletter signup is a direct form submission, Google Analytics is client-side gtag.
+External services: the newsletter sign-up is a direct form submission to Buttondown (ConvertKit is no longer used), Google Analytics is client-side gtag. The site sends no mail of its own.
 
 ## Deployment Process
 
