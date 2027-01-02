@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { shiftBodyHeadings } from '@/lib/shiftHeadings';
 
 interface ShipPost {
   title: string;
@@ -58,7 +59,7 @@ export function ShipPostContent({ post, content }: ShipPostContentProps) {
       new RegExp(`<h[123][^>]*>\\s*${escapedTitle}\\s*</h[123]>`, 'i'),
       ''
     );
-    return cleaned;
+    return shiftBodyHeadings(cleaned);
   };
 
   return (

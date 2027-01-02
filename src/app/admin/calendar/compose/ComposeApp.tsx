@@ -55,10 +55,26 @@ function todayPacific(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
 }
 
-/** The open draft scheduled soonest from today on: the one the calendar expects to be written next. */
+/** Days a still-open post can run past its slot and still count as the one being finished. */
+const OVERDUE_WINDOW_DAYS = 7;
+
+/** YYYY-MM-DD minus n days, as a calendar date (no timezone shift). */
+function daysBefore(day: string, n: number): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+  if (!m) return day;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) - n));
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * The open draft the calendar expects to be written next: a post that is only a few days past its
+ * slot and still open comes first (it is the one being finished late), then the draft scheduled
+ * soonest from today on. Older stale rows are ignored, so they never become "next".
+ */
 export function pickNextUp(drafts: DraftSummary[], today: string): DraftSummary | null {
+  const earliest = daysBefore(today, OVERDUE_WINDOW_DAYS);
   const upcoming = drafts
-    .filter(d => d.pubDate && d.pubDate >= today)
+    .filter(d => d.pubDate && d.pubDate >= earliest)
     .sort((a, b) => a.pubDate.localeCompare(b.pubDate));
   return upcoming[0] ?? null;
 }

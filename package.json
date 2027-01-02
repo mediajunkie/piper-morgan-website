@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^8.4.3",
-    "@sentry/nextjs": "^10.9.0",
+    "@sentry/nextjs": "^10.78.3",
     "@tailwindcss/typography": "^0.5.16",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/nodemailer": "^7.0.1",
@@ -35,7 +35,7 @@
     "jose": "^6.2.3",
     "jsonwebtoken": "^9.0.2",
     "markdown-it": "^15.0.3",
-    "next": "^15.4.11",
+    "next": "^15.5.31",
     "nodemailer": "^7.0.6",
     "puppeteer": "^24.18.0",
     "react": "19.1.0",

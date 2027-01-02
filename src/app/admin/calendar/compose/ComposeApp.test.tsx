@@ -17,7 +17,7 @@
 import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ComposeApp, classifyLocalDraft, diffLines } from './ComposeApp';
+import { ComposeApp, classifyLocalDraft, diffLines, pickNextUp } from './ComposeApp';
 
 // Mutable so a test can navigate between drafts — website#35's mechanism is a
 // slug CHANGE, which a static mock cannot express.
@@ -544,5 +544,31 @@ describe('compose wayfinding (website#54)', () => {
     await user.click(document.body);
     await new Promise(r => setTimeout(r, 50));
     expect(posts).toHaveLength(0);
+  });
+});
+
+describe('pickNextUp: a post finished past its slot (website#54 follow-up)', () => {
+  const d = (slug: string, pubDate: string) => ({ slug, title: slug, pubDate, status: 'drafted', draftPath: 'x' });
+  const TODAY = '2026-12-24';
+
+  it('picks the post one day past its slot over a later upcoming one', () => {
+    const list = [d('tested-on-the-boss', '2026-12-30'), d('second-opinions', '2026-12-23')];
+    expect(pickNextUp(list, TODAY)?.slug).toBe('second-opinions');
+  });
+
+  it('still picks the soonest upcoming post when nothing is recently overdue', () => {
+    const list = [d('later', '2027-01-02'), d('soon', '2026-12-30')];
+    expect(pickNextUp(list, TODAY)?.slug).toBe('soon');
+  });
+
+  it('ignores a stale row more than seven days past its slot', () => {
+    const list = [d('stale', '2026-11-01'), d('soon', '2026-12-30')];
+    expect(pickNextUp(list, TODAY)?.slug).toBe('soon');
+  });
+
+  it('counts exactly seven days back, across a month boundary', () => {
+    expect(pickNextUp([d('edge', '2026-12-17'), d('soon', '2026-12-30')], TODAY)?.slug).toBe('edge');
+    expect(pickNextUp([d('over', '2026-12-16'), d('soon', '2026-12-30')], TODAY)?.slug).toBe('soon');
+    expect(pickNextUp([d('jan', '2026-12-29'), d('soon', '2027-01-05')], '2027-01-02')?.slug).toBe('jan');
   });
 });

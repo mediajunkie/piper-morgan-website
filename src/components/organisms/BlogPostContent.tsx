@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { shiftBodyHeadings } from '@/lib/shiftHeadings';
 import { trackBlogClick } from '@/lib/analytics';
 
 interface BlogPost {
@@ -98,7 +99,7 @@ export function BlogPostContent({ post, content }: BlogPostContentProps) {
     // Clean up empty divs
     cleaned = cleaned.replace(/<div[^>]*>\s*<\/div>/gi, '');
 
-    return cleaned;
+    return shiftBodyHeadings(cleaned);
   };
 
   return (
